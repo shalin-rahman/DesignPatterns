@@ -374,7 +374,7 @@ java Main
 
 | Pattern | Category | Repo Project | Core Distinction from Template Method |
 | :--- | :--- | :--- | :--- |
-| **Strategy** | Behavioural | [`strategy/OrderPayment/`](../../strategy-design-pattern/OrderPayment/README.md) | **Composition over Inheritance**: Swaps complete algorithms at runtime via interfaces, whereas Template Method relies on superclass inheritance. |
-| **Chain of Responsibility** | Behavioural | [`chain-of-reponsibility/ComponentWithContextualHelp/`](../../chain-of-responsibility-design-pattern/ComponentWithContextualHelp/README.md) | **Sequential propagation**: Requests pass through a handler chain until handled; Template Method executes a fixed step pipeline. |
-| **Observer** | Behavioural | [`observer_pattern/EventManager/`](../../observer-design-pattern/EventManager/README.md) | **1-to-many event notification**: Dispatches updates to registered listeners without orchestrating algorithmic workflow steps. |
-| **Proxy** | Structural | [`proxy_design_pattern/YouTubeManager/`](../../proxy-design-pattern/YouTubeManager/README.md) | **Access control / Caching**: Surrogate wraps the real service to intercept calls rather than providing algorithm steps. |
+| **Strategy** | Behavioural | [`strategy-design-pattern/OrderPayment/`](../../strategy-design-pattern/OrderPayment/README.md) | **Composition over Inheritance**: Swaps complete algorithms at runtime via interfaces, whereas Template Method relies on superclass inheritance. |
+| **Chain of Responsibility** | Behavioural | [`chain-of-responsibility-design-pattern/ComponentWithContextualHelp/`](../../chain-of-responsibility-design-pattern/ComponentWithContextualHelp/README.md) | **Sequential propagation**: Requests pass through a handler chain until handled; Template Method executes a fixed step pipeline. |
+| **Observer** | Behavioural | [`observer-design-pattern/EventManager/`](../../observer-design-pattern/EventManager/README.md) | **1-to-many event notification**: Dispatches updates to registered listeners without orchestrating algorithmic workflow steps. |
+| **Proxy** | Structural | [`proxy-design-pattern/YouTubeManager/`](../../../Structural/proxy-design-pattern/YouTubeManager/README.md) | **Access control / Caching**: Surrogate wraps the real service to intercept calls rather than providing algorithm steps. |

@@ -381,6 +381,6 @@ java Main
 
 | Pattern | Category | Repo Project | Core Distinction from DataMiner |
 | :--- | :--- | :--- | :--- |
-| **Strategy** | Behavioural | [`strategy/Navigator/`](../../strategy-design-pattern/Navigator/README.md) | **Composition over Inheritance**: Swaps complete routing algorithms via interfaces instead of superclass extension. |
-| **Chain of Responsibility** | Behavioural | [`chain-of-reponsibility/ComponentWithContextualHelp/`](../../chain-of-responsibility-design-pattern/ComponentWithContextualHelp/README.md) | **Sequential propagation**: Requests pass through a handler chain until handled; Template Method executes a fixed step pipeline. |
-| **Proxy** | Structural | [`proxy_design_pattern/YouTubeManager/`](../../proxy-design-pattern/YouTubeManager/README.md) | **Surrogate / Access control**: Proxy controls access to or caches the real subject, implementing the identical service interface. |
+| **Strategy** | Behavioural | [`strategy-design-pattern/Navigator/`](../../strategy-design-pattern/Navigator/README.md) | **Composition over Inheritance**: Swaps complete routing algorithms via interfaces instead of superclass extension. |
+| **Chain of Responsibility** | Behavioural | [`chain-of-responsibility-design-pattern/ComponentWithContextualHelp/`](../../chain-of-responsibility-design-pattern/ComponentWithContextualHelp/README.md) | **Sequential propagation**: Requests pass through a handler chain until handled; Template Method executes a fixed step pipeline. |
+| **Proxy** | Structural | [`proxy-design-pattern/YouTubeManager/`](../../../Structural/proxy-design-pattern/YouTubeManager/README.md) | **Surrogate / Access control**: Proxy controls access to or caches the real subject, implementing the identical service interface. |

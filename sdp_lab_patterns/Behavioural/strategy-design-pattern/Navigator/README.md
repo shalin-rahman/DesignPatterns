@@ -401,7 +401,7 @@ java Main
 
 | Pattern | Category | Repo Project | Core Distinction from Navigator |
 | :--- | :--- | :--- | :--- |
-| **Template Method** | Behavioural | [`template-method/DataMiner/`](../../template-method-design-pattern/DataMiner/README.md) | **Inheritance over Composition**: Extends an abstract class to vary steps, whereas Strategy swaps whole algorithms via interfaces. |
-| **Chain of Responsibility** | Behavioural | [`chain-of-reponsibility/ComponentWithContextualHelp/`](../../chain-of-responsibility-design-pattern/ComponentWithContextualHelp/README.md) | **Relay Delegation**: Requests travel through a chain of handlers until one resolves it; Strategy directly delegates to one chosen handler. |
-| **Observer** | Behavioural | [`observer_pattern/EventManager/`](../../observer-design-pattern/EventManager/README.md) | **1-to-many subscription**: Notifies multiple observers of state changes; Strategy implements a 1-to-1 algorithm delegation. |
-| **Proxy** | Structural | [`proxy_design_pattern/YouTubeManager/`](../../proxy-design-pattern/YouTubeManager/README.md) | **Surrogate / Access control**: Proxy controls access to or caches the real subject, implementing the identical service interface. |
+| **Template Method** | Behavioural | [`template-method-design-pattern/DataMiner/`](../../template-method-design-pattern/DataMiner/README.md) | **Inheritance over Composition**: Extends an abstract class to vary steps, whereas Strategy swaps whole algorithms via interfaces. |
+| **Chain of Responsibility** | Behavioural | [`chain-of-responsibility-design-pattern/ComponentWithContextualHelp/`](../../chain-of-responsibility-design-pattern/ComponentWithContextualHelp/README.md) | **Relay Delegation**: Requests travel through a chain of handlers until one resolves it; Strategy directly delegates to one chosen handler. |
+| **Observer** | Behavioural | [`observer-design-pattern/EventManager/`](../../observer-design-pattern/EventManager/README.md) | **1-to-many subscription**: Notifies multiple observers of state changes; Strategy implements a 1-to-1 algorithm delegation. |
+| **Proxy** | Structural | [`proxy-design-pattern/YouTubeManager/`](../../../Structural/proxy-design-pattern/YouTubeManager/README.md) | **Surrogate / Access control**: Proxy controls access to or caches the real subject, implementing the identical service interface. |

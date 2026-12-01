@@ -393,17 +393,17 @@ java Main
 
 The full 5-pattern comparative analysis (head-to-head confusion pairs, restaurant analogies, combined architecture, and decision flowcharts) is documented separately in:
 
-👉 **[Master 5-Pattern Deep Comparison Guide](../../../docs/5_Pattern_Comparison_Composite_Decorator_CoR_Observer_Proxy.md)**  
+👉 **[Master 5-Pattern Deep Comparison Guide](../../../../docs/5_Pattern_Comparison_Composite_Decorator_CoR_Observer_Proxy.md)**  
 *(Composite · Decorator · Chain of Responsibility · Observer · Proxy)*
 
 ### Related Pattern Implementations in This Repository
 
 | Pattern | Category | Repo Project | Core Distinction from Chain of Responsibility |
 | :--- | :--- | :--- | :--- |
-| **Observer** | Behavioural | [`observer_pattern/EventManager/`](../../observer-design-pattern/EventManager/README.md) | **1-to-Many broadcast**: Publisher notifies *all* subscribers simultaneously; CoR is a 1-to-1-to-1 relay where only *one* handler acts. |
-| **Observer** | Behavioural | [`observer_pattern/StockMonitoring/`](../../observer-design-pattern/StockMonitoring/README.md) | Ticker price change broadcast to multi-role notification subscribers. |
-| **Proxy** | Structural | [`proxy_design_pattern/YouTubeManager/`](../../proxy-design-pattern/YouTubeManager/README.md) | **1-to-1 gatekeeper**: Proxy controls access to or caches a single real subject; CoR forwards along a dynamic multi-link chain. |
-| **Composite** | Structural | [`composite-pattern/`](../../composite-design-pattern/README.md) | **Top-down tree broadcast**: In Composite, calls cascade downwards to *all* children; in CoR, requests travel *up* until the first match. |
-| **Decorator** | Structural | [`decorator_design_pattern/`](../../decorator-design-pattern/README.md) | **All-layers execution**: Every decorator wrapper adds behavior and passes through; CoR stops early at the first capable handler. |
-| **Adapter** | Structural | [`adapter_design_pattern/`](../../adapter-design-pattern/README.md) | **Interface translation**: Converts incompatible interface into expected format without chaining or conditional handling. |
-| **Comprehensive Tutorial** | Educational | [`docs/GoF_Design_Patterns_Restaurant_Tutorial.md`](../../../docs/GoF_Design_Patterns_Restaurant_Tutorial.md) | Full 23-pattern tutorial with real-world analogies and code examples. |
+| **Observer** | Behavioural | [`observer-design-pattern/EventManager/`](../../observer-design-pattern/EventManager/README.md) | **1-to-Many broadcast**: Publisher notifies *all* subscribers simultaneously; CoR is a 1-to-1-to-1 relay where only *one* handler acts. |
+| **Observer** | Behavioural | [`observer-design-pattern/StockMonitoring/`](../../observer-design-pattern/StockMonitoring/README.md) | Ticker price change broadcast to multi-role notification subscribers. |
+| **Proxy** | Structural | [`proxy-design-pattern/YouTubeManager/`](../../../Structural/proxy-design-pattern/YouTubeManager/README.md) | **1-to-1 gatekeeper**: Proxy controls access to or caches a single real subject; CoR forwards along a dynamic multi-link chain. |
+| **Composite** | Structural | [`composite-design-pattern/`](../../../Structural/composite-design-pattern/README.md) | **Top-down tree broadcast**: In Composite, calls cascade downwards to *all* children; in CoR, requests travel *up* until the first match. |
+| **Decorator** | Structural | [`decorator-design-pattern/`](../../../Structural/decorator-design-pattern/README.md) | **All-layers execution**: Every decorator wrapper adds behavior and passes through; CoR stops early at the first capable handler. |
+| **Adapter** | Structural | [`adapter-design-pattern/`](../../../Structural/adapter-design-pattern/README.md) | **Interface translation**: Converts incompatible interface into expected format without chaining or conditional handling. |
+| **Comprehensive Tutorial** | Educational | [`docs/GoF_Design_Patterns_Restaurant_Tutorial.md`](../../../../docs/GoF_Design_Patterns_Restaurant_Tutorial.md) | Full 23-pattern tutorial with real-world analogies and code examples. |

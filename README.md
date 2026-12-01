@@ -29,21 +29,21 @@ It explains all 23 patterns through one restaurant story, with Java code.
 
 ### 1. Design patterns
 
-All Java design pattern implementations live under [`sdp_lab_patterns/`](sdp_lab_patterns/) using standardized `<pattern>-design-pattern` folder names.
+All Java design pattern implementations live under [`sdp_lab_patterns/`](sdp_lab_patterns/) grouped by GoF category (`Creational/`, `Structural/`, `Behavioural/`) using standardized `<pattern>-design-pattern` folder names.
 
 | Category | Folder | What it shows | Tech |
 |---|---|---|---|
-| **Creational** | [`sdp_lab_patterns/singleton-design-pattern`](sdp_lab_patterns/singleton-design-pattern/) | Singleton: `Admin_Problem.java` (many instances) and `Admin_Solve.java` (one shared instance) | Java |
-| **Creational** | [`sdp_lab_patterns/factory-design-pattern`](sdp_lab_patterns/factory-design-pattern/) | Factory patterns: `fm_problem`, `simple_factory`, and `factory_method` | Java |
-| **Creational** | [`sdp_lab_patterns/abstract-factory-design-pattern`](sdp_lab_patterns/abstract-factory-design-pattern/) | Abstract Factory: `CarFactory` (regional car specs) and `EduSphere` (Online/Offline LMS families) | Java |
-| **Structural** | [`sdp_lab_patterns/adapter-design-pattern`](sdp_lab_patterns/adapter-design-pattern/) | Adapter: Legacy/incompatible interface adaptation | Java |
-| **Structural** | [`sdp_lab_patterns/composite-design-pattern`](sdp_lab_patterns/composite-design-pattern/) | Composite: Searchable file system (`File` / `Folder` tree) | Java |
-| **Structural** | [`sdp_lab_patterns/decorator-design-pattern`](sdp_lab_patterns/decorator-design-pattern/) | Decorator: `FileDataSource` wrapped with `EncryptionDecorator` and `CompressionDecorator` | Java |
-| **Structural** | [`sdp_lab_patterns/proxy-design-pattern`](sdp_lab_patterns/proxy-design-pattern/) | Proxy: Refactoring Guru `YouTubeManager` caching proxy | Java |
-| **Behavioural** | [`sdp_lab_patterns/chain-of-responsibility-design-pattern`](sdp_lab_patterns/chain-of-responsibility-design-pattern/) | Chain of Responsibility: Refactoring Guru `ComponentWithContextualHelp` GUI help propagation | Java |
-| **Behavioural** | [`sdp_lab_patterns/observer-design-pattern`](sdp_lab_patterns/observer-design-pattern/) | Observer: `EventManager` (editor events) and `StockMonitoring` (Observer + Proxy) | Java |
-| **Behavioural** | [`sdp_lab_patterns/strategy-design-pattern`](sdp_lab_patterns/strategy-design-pattern/) | Strategy: Refactoring Guru `Navigator` (route planning) and `OrderPayment` (checkout payment) | Java |
-| **Behavioural** | [`sdp_lab_patterns/template-method-design-pattern`](sdp_lab_patterns/template-method-design-pattern/) | Template Method: Refactoring Guru `DataMiner` (DOC/CSV/PDF pipeline) and `SocialNetwork` | Java |
+| **Creational** | [`sdp_lab_patterns/Creational/singleton-design-pattern`](sdp_lab_patterns/Creational/singleton-design-pattern/) | Singleton: `Admin_Problem.java` (many instances) and `Admin_Solve.java` (one shared instance) | Java |
+| **Creational** | [`sdp_lab_patterns/Creational/factory-design-pattern`](sdp_lab_patterns/Creational/factory-design-pattern/) | Factory patterns: `fm_problem`, `simple_factory`, and `factory_method` | Java |
+| **Creational** | [`sdp_lab_patterns/Creational/abstract-factory-design-pattern`](sdp_lab_patterns/Creational/abstract-factory-design-pattern/) | Abstract Factory: `CarFactory` (regional car specs) and `EduSphere` (Online/Offline LMS families) | Java |
+| **Structural** | [`sdp_lab_patterns/Structural/adapter-design-pattern`](sdp_lab_patterns/Structural/adapter-design-pattern/) | Adapter: Legacy/incompatible interface adaptation | Java |
+| **Structural** | [`sdp_lab_patterns/Structural/composite-design-pattern`](sdp_lab_patterns/Structural/composite-design-pattern/) | Composite: Searchable file system (`File` / `Folder` tree) | Java |
+| **Structural** | [`sdp_lab_patterns/Structural/decorator-design-pattern`](sdp_lab_patterns/Structural/decorator-design-pattern/) | Decorator: `FileDataSource` wrapped with `EncryptionDecorator` and `CompressionDecorator` | Java |
+| **Structural** | [`sdp_lab_patterns/Structural/proxy-design-pattern`](sdp_lab_patterns/Structural/proxy-design-pattern/) | Proxy: Refactoring Guru `YouTubeManager` caching proxy | Java |
+| **Behavioural** | [`sdp_lab_patterns/Behavioural/chain-of-responsibility-design-pattern`](sdp_lab_patterns/Behavioural/chain-of-responsibility-design-pattern/) | Chain of Responsibility: Refactoring Guru `ComponentWithContextualHelp` GUI help propagation | Java |
+| **Behavioural** | [`sdp_lab_patterns/Behavioural/observer-design-pattern`](sdp_lab_patterns/Behavioural/observer-design-pattern/) | Observer: `EventManager` (editor events) and `StockMonitoring` (Observer + Proxy) | Java |
+| **Behavioural** | [`sdp_lab_patterns/Behavioural/strategy-design-pattern`](sdp_lab_patterns/Behavioural/strategy-design-pattern/) | Strategy: Refactoring Guru `Navigator` (route planning) and `OrderPayment` (checkout payment) | Java |
+| **Behavioural** | [`sdp_lab_patterns/Behavioural/template-method-design-pattern`](sdp_lab_patterns/Behavioural/template-method-design-pattern/) | Template Method: Refactoring Guru `DataMiner` (DOC/CSV/PDF pipeline) and `SocialNetwork` | Java |
 
 Theory: [GoF design patterns tutorial](docs/GoF_Design_Patterns_Restaurant_Tutorial.md),
 [5-Pattern Deep Comparison](docs/5_Pattern_Comparison_Composite_Decorator_CoR_Observer_Proxy.md),
@@ -84,11 +84,11 @@ Every written guide in the repo, grouped by project.
 |---|---|---|
 | Design patterns | [GoF tutorial: Story of a Restaurant](docs/GoF_Design_Patterns_Restaurant_Tutorial.md) | learn all 23 GoF patterns, SOLID and when to use each pattern |
 | Design patterns | [5-Pattern Deep Comparison](docs/5_Pattern_Comparison_Composite_Decorator_CoR_Observer_Proxy.md) | compare Composite, Decorator, CoR, Observer, and Proxy |
-| Design patterns | [Chain of Responsibility (Contextual Help)](sdp_lab_patterns/chain-of-responsibility-design-pattern/ComponentWithContextualHelp/README.md) | study bottom-up GUI help propagation with UML & dry runs |
-| Design patterns | [Template Method (DataMiner)](sdp_lab_patterns/template-method-design-pattern/DataMiner/README.md) | study invariant DOC/CSV/PDF mining pipelines |
-| Design patterns | [Template Method (SocialNetwork)](sdp_lab_patterns/template-method-design-pattern/SocialNetwork/README.md) | study social media posting templates |
-| Design patterns | [Strategy (Navigator)](sdp_lab_patterns/strategy-design-pattern/Navigator/README.md) | study runtime route-planning strategy swapping |
-| Design patterns | [Strategy (OrderPayment)](sdp_lab_patterns/strategy-design-pattern/OrderPayment/README.md) | study e-commerce checkout payment strategies |
+| Design patterns | [Chain of Responsibility (Contextual Help)](sdp_lab_patterns/Behavioural/chain-of-responsibility-design-pattern/ComponentWithContextualHelp/README.md) | study bottom-up GUI help propagation with UML & dry runs |
+| Design patterns | [Template Method (DataMiner)](sdp_lab_patterns/Behavioural/template-method-design-pattern/DataMiner/README.md) | study invariant DOC/CSV/PDF mining pipelines |
+| Design patterns | [Template Method (SocialNetwork)](sdp_lab_patterns/Behavioural/template-method-design-pattern/SocialNetwork/README.md) | study social media posting templates |
+| Design patterns | [Strategy (Navigator)](sdp_lab_patterns/Behavioural/strategy-design-pattern/Navigator/README.md) | study runtime route-planning strategy swapping |
+| Design patterns | [Strategy (OrderPayment)](sdp_lab_patterns/Behavioural/strategy-design-pattern/OrderPayment/README.md) | study e-commerce checkout payment strategies |
 | Exam Prep | [Exam Cram Sheet](assets/exam/0_Exam_Cram_Sheet.md) | review all smells, GoF patterns, UMLs, and worked examples |
 | Exam Prep | [Design Patterns Module](assets/exam/4_Design_Patterns.md) | study Creational & Behavioural patterns for MITE 435 |
 | Exam Prep | [Exam Mastery Scenarios](assets/exam/5_Exam_Mastery_Scenarios.md) | practice full exam lab scenarios and trace problems |
@@ -236,17 +236,20 @@ are documented in the [scent-llm guide](sdp_lab_tools/scent-llm/docs/GUIDE.md).
 │   ├── GoF_Design_Patterns_Restaurant_Tutorial.md   all 23 GoF patterns, Parts 1-3
 │   └── 5_Pattern_Comparison_Composite_Decorator_CoR_Observer_Proxy.md
 ├── sdp_lab_patterns/
-│   ├── singleton-design-pattern/
-│   ├── factory-design-pattern/
-│   ├── abstract-factory-design-pattern/
-│   ├── adapter-design-pattern/
-│   ├── composite-design-pattern/
-│   ├── decorator-design-pattern/
-│   ├── proxy-design-pattern/
-│   ├── chain-of-responsibility-design-pattern/
-│   ├── observer-design-pattern/
-│   ├── strategy-design-pattern/
-│   └── template-method-design-pattern/
+│   ├── Creational/
+│   │   ├── singleton-design-pattern/
+│   │   ├── factory-design-pattern/
+│   │   └── abstract-factory-design-pattern/
+│   ├── Structural/
+│   │   ├── adapter-design-pattern/
+│   │   ├── composite-design-pattern/
+│   │   ├── decorator-design-pattern/
+│   │   └── proxy-design-pattern/
+│   └── Behavioural/
+│       ├── chain-of-responsibility-design-pattern/
+│       ├── observer-design-pattern/
+│       ├── strategy-design-pattern/
+│       └── template-method-design-pattern/
 ├── sdp_lab_tools/
 │   ├── scent/                 Rust C# static analyzer
 │   ├── code-smells-demo/      C# app with smells on purpose
