@@ -426,6 +426,17 @@ classDiagram
 | Aggregation (shared collection) | Solid line, hollow diamond at owner |
 | Composition (lifecycle tied to owner) | Solid line, filled diamond at owner |
 
+## 4.8 Behavioural Design Patterns (CoR, Template Method, Strategy, Observer)
+
+| Pattern | Keyword trigger | Mechanism | Repo Example |
+| :-- | :-- | :-- | :-- |
+| **Chain of Responsibility** | "pass request along handlers until one handles it", "GUI F1 help bubbling", "middleware pipeline" | **Linked relay**: `Handler` holds `next` (`container`) reference; handles locally or delegates | `ComponentWithContextualHelp` (`Button`→`Dialog`→`Panel`→`Window`) |
+| **Template Method** | "fixed algorithm skeleton, subclasses override specific steps", "DOC/CSV/PDF mining" | **Inheritance**: `final` method in abstract superclass calls `abstract` primitive steps | `DataMiner` (`mine()`), `SocialNetwork` (`post()`) |
+| **Strategy** | "swap algorithms at runtime", "driving/walking/transit routing", "eliminate payment switch" | **Composition**: `Context` holds `Strategy` interface; client swaps concrete strategies | `Navigator` (`RouteStrategy`), `OrderPayment` (`PayStrategy`) |
+| **Observer** | "notify all subscribers on state change", "1-to-many event broadcast" | **Pub/Sub**: `Publisher` maintains `List<Listener>` and broadcasts events | `EventManager`, `StockMonitoring` |
+
+**Template Method vs Strategy (High-Yield):** Template Method uses **inheritance** (fixes skeleton, varies *steps* at compile time); Strategy uses **composition** (swaps the *entire algorithm* at runtime).
+
 ---
 
 # SECTION 5: WORKED EXAMPLES (typical exam tasks)

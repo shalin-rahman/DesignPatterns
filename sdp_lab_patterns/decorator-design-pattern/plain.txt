@@ -1,0 +1,1 @@
+Hello, Decorator Pattern! This is some sample data for the file system demo.

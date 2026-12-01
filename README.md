@@ -29,14 +29,24 @@ It explains all 23 patterns through one restaurant story, with Java code.
 
 ### 1. Design patterns
 
-Small Java examples that show a problem first and then the pattern that fixes it.
+All Java design pattern implementations live under [`sdp_lab_patterns/`](sdp_lab_patterns/) using standardized `<pattern>-design-pattern` folder names.
 
-| Folder | What it shows | Tech |
-|---|---|---|
-| [`classical_design_patterns/singletone`](classical_design_patterns/singletone/) | Singleton: `Admin_Problem.java` (many instances) and `Admin_Solve.java` (one shared instance) | Java |
-| [`DesignPatternFactory/DesignPatternCourse`](DesignPatternFactory/DesignPatternCourse/) | Factory patterns: [`fm_problem`](DesignPatternFactory/DesignPatternCourse/src/fm_problem/) (the problem), [`simple_factory`](DesignPatternFactory/DesignPatternCourse/src/simple_factory/) and [`factory_method`](DesignPatternFactory/DesignPatternCourse/src/factory_method/) | Java (VS Code project) |
+| Category | Folder | What it shows | Tech |
+|---|---|---|---|
+| **Creational** | [`sdp_lab_patterns/singleton-design-pattern`](sdp_lab_patterns/singleton-design-pattern/) | Singleton: `Admin_Problem.java` (many instances) and `Admin_Solve.java` (one shared instance) | Java |
+| **Creational** | [`sdp_lab_patterns/factory-design-pattern`](sdp_lab_patterns/factory-design-pattern/) | Factory patterns: `fm_problem`, `simple_factory`, and `factory_method` | Java |
+| **Creational** | [`sdp_lab_patterns/abstract-factory-design-pattern`](sdp_lab_patterns/abstract-factory-design-pattern/) | Abstract Factory: `CarFactory` (regional car specs) and `EduSphere` (Online/Offline LMS families) | Java |
+| **Structural** | [`sdp_lab_patterns/adapter-design-pattern`](sdp_lab_patterns/adapter-design-pattern/) | Adapter: Legacy/incompatible interface adaptation | Java |
+| **Structural** | [`sdp_lab_patterns/composite-design-pattern`](sdp_lab_patterns/composite-design-pattern/) | Composite: Searchable file system (`File` / `Folder` tree) | Java |
+| **Structural** | [`sdp_lab_patterns/decorator-design-pattern`](sdp_lab_patterns/decorator-design-pattern/) | Decorator: `FileDataSource` wrapped with `EncryptionDecorator` and `CompressionDecorator` | Java |
+| **Structural** | [`sdp_lab_patterns/proxy-design-pattern`](sdp_lab_patterns/proxy-design-pattern/) | Proxy: Refactoring Guru `YouTubeManager` caching proxy | Java |
+| **Behavioural** | [`sdp_lab_patterns/chain-of-responsibility-design-pattern`](sdp_lab_patterns/chain-of-responsibility-design-pattern/) | Chain of Responsibility: Refactoring Guru `ComponentWithContextualHelp` GUI help propagation | Java |
+| **Behavioural** | [`sdp_lab_patterns/observer-design-pattern`](sdp_lab_patterns/observer-design-pattern/) | Observer: `EventManager` (editor events) and `StockMonitoring` (Observer + Proxy) | Java |
+| **Behavioural** | [`sdp_lab_patterns/strategy-design-pattern`](sdp_lab_patterns/strategy-design-pattern/) | Strategy: Refactoring Guru `Navigator` (route planning) and `OrderPayment` (checkout payment) | Java |
+| **Behavioural** | [`sdp_lab_patterns/template-method-design-pattern`](sdp_lab_patterns/template-method-design-pattern/) | Template Method: Refactoring Guru `DataMiner` (DOC/CSV/PDF pipeline) and `SocialNetwork` | Java |
 
-Theory: [GoF design patterns tutorial](docs/GoF_Design_Patterns_Restaurant_Tutorial.md)
+Theory: [GoF design patterns tutorial](docs/GoF_Design_Patterns_Restaurant_Tutorial.md),
+[5-Pattern Deep Comparison](docs/5_Pattern_Comparison_Composite_Decorator_CoR_Observer_Proxy.md),
 and the [Design Patterns lecture](sdp_lab_tools/materials/lectutre_1_Design_Patterns.pdf).
 
 ### 2. Code smells and static analysis (C#)
@@ -73,6 +83,15 @@ Every written guide in the repo, grouped by project.
 | Project | Document | Read it when you want to |
 |---|---|---|
 | Design patterns | [GoF tutorial: Story of a Restaurant](docs/GoF_Design_Patterns_Restaurant_Tutorial.md) | learn all 23 GoF patterns, SOLID and when to use each pattern |
+| Design patterns | [5-Pattern Deep Comparison](docs/5_Pattern_Comparison_Composite_Decorator_CoR_Observer_Proxy.md) | compare Composite, Decorator, CoR, Observer, and Proxy |
+| Design patterns | [Chain of Responsibility (Contextual Help)](sdp_lab_patterns/chain-of-responsibility-design-pattern/ComponentWithContextualHelp/README.md) | study bottom-up GUI help propagation with UML & dry runs |
+| Design patterns | [Template Method (DataMiner)](sdp_lab_patterns/template-method-design-pattern/DataMiner/README.md) | study invariant DOC/CSV/PDF mining pipelines |
+| Design patterns | [Template Method (SocialNetwork)](sdp_lab_patterns/template-method-design-pattern/SocialNetwork/README.md) | study social media posting templates |
+| Design patterns | [Strategy (Navigator)](sdp_lab_patterns/strategy-design-pattern/Navigator/README.md) | study runtime route-planning strategy swapping |
+| Design patterns | [Strategy (OrderPayment)](sdp_lab_patterns/strategy-design-pattern/OrderPayment/README.md) | study e-commerce checkout payment strategies |
+| Exam Prep | [Exam Cram Sheet](assets/exam/0_Exam_Cram_Sheet.md) | review all smells, GoF patterns, UMLs, and worked examples |
+| Exam Prep | [Design Patterns Module](assets/exam/4_Design_Patterns.md) | study Creational & Behavioural patterns for MITE 435 |
+| Exam Prep | [Exam Mastery Scenarios](assets/exam/5_Exam_Mastery_Scenarios.md) | practice full exam lab scenarios and trace problems |
 | SCENT | [README](sdp_lab_tools/scent/README.md) | analyze a C# project |
 | SCENT | [Learning guide](sdp_lab_tools/scent/docs/LEARNING_GUIDE.md) | learn the whole pipeline step by step |
 | SCENT | [CLI workflow guide](sdp_lab_tools/scent/docs/CLI_WORKFLOW_GUIDE.md) | copy exact commands and see real output |
@@ -211,12 +230,23 @@ are documented in the [scent-llm guide](sdp_lab_tools/scent-llm/docs/GUIDE.md).
 
 ```text
 .
-├── classical_design_patterns/
-│   └── singletone/            Java Singleton example (problem and fix)
-├── DesignPatternFactory/
-│   └── DesignPatternCourse/   Java Simple Factory and Factory Method examples
+├── assets/
+│   └── exam/                  MITE 435 exam cram sheets and study guides
 ├── docs/
-│   └── GoF_Design_Patterns_Restaurant_Tutorial.md   all 23 GoF patterns, Parts 1-3
+│   ├── GoF_Design_Patterns_Restaurant_Tutorial.md   all 23 GoF patterns, Parts 1-3
+│   └── 5_Pattern_Comparison_Composite_Decorator_CoR_Observer_Proxy.md
+├── sdp_lab_patterns/
+│   ├── singleton-design-pattern/
+│   ├── factory-design-pattern/
+│   ├── abstract-factory-design-pattern/
+│   ├── adapter-design-pattern/
+│   ├── composite-design-pattern/
+│   ├── decorator-design-pattern/
+│   ├── proxy-design-pattern/
+│   ├── chain-of-responsibility-design-pattern/
+│   ├── observer-design-pattern/
+│   ├── strategy-design-pattern/
+│   └── template-method-design-pattern/
 ├── sdp_lab_tools/
 │   ├── scent/                 Rust C# static analyzer
 │   ├── code-smells-demo/      C# app with smells on purpose

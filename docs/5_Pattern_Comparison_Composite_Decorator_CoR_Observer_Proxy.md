@@ -70,7 +70,7 @@ Children may themselves be Composites, so the call recurses to any depth automat
 - The structure is not a tree (use a graph, list, or map instead).
 - Operations differ so much between leaf and container that a shared interface becomes a forced abstraction.
 
-**Repo example:** [`composite-pattern/`](../composite-pattern/README.md) — Searchable file system
+**Repo example:** [`sdp_lab_patterns/composite-design-pattern/`](../sdp_lab_patterns/composite-design-pattern/README.md) — Searchable file system
 (`IFileSystemItem` ← `File` / `Folder`)
 
 ---
@@ -112,7 +112,7 @@ The chain unwinds from outer to inner on write, inner to outer on read.
 - The order of wrappers doesn't matter to the result — Composite may be simpler.
 - You need to skip layers conditionally — use Chain of Responsibility instead.
 
-**Repo example:** [`decorator_design_pattern/`](../decorator_design_pattern/README.md) — File data source
+**Repo example:** [`sdp_lab_patterns/decorator-design-pattern/`](../sdp_lab_patterns/decorator-design-pattern/README.md) — File data source
 (`DataSource` ← `FileDataSource` + `EncryptionDecorator` + `CompressionDecorator`)
 
 ---
@@ -151,7 +151,7 @@ If no  → it forwards to `next` (which may be null = end of chain).
 - All handlers must always act — use Observer or Composite.
 - You need a guaranteed handler — ensure the last link is a catch-all, or add a null check.
 
-**Repo example:** [`chain-of-reponsibility/ComponentWithContextualHelp/`](../chain-of-reponsibility/ComponentWithContextualHelp/README.md) —
+**Repo example:** [`sdp_lab_patterns/chain-of-responsibility-design-pattern/ComponentWithContextualHelp/`](../sdp_lab_patterns/chain-of-responsibility-design-pattern/ComponentWithContextualHelp/README.md) —
 GUI contextual help (Button → Dialog → Panel → Window)
 
 ---
@@ -195,7 +195,7 @@ without touching the Publisher.
 - Order of notification is critical — Observer provides no guaranteed order across different implementations.
 - You need synchronous, transactional behaviour — loose coupling can make debugging harder.
 
-**Repo example:** [`observer_pattern/EventManager/`](../observer_pattern/EventManager/) —
+**Repo example:** [`sdp_lab_patterns/observer-design-pattern/EventManager/`](../sdp_lab_patterns/observer-design-pattern/EventManager/) —
 Editor event system (Editor publishes `open`/`save` events;
 LogOpenListener, EmailNotificationListener subscribe)
 
@@ -251,7 +251,7 @@ There is always exactly one RealSubject behind the Proxy.
 - Multiple objects need to react — use Observer.
 - Access control is handled at the infrastructure/framework level already.
 
-**Repo example:** [`observer_pattern/StockMonitoring/StockFeedProxy.java`](../observer_pattern/StockMonitoring/StockFeedProxy.java) —
+**Repo example:** [`sdp_lab_patterns/observer-design-pattern/StockMonitoring/StockFeedProxy.java`](../sdp_lab_patterns/observer-design-pattern/StockMonitoring/StockFeedProxy.java) —
 StockFeedProxy wraps RealStockFeed, enforcing UserType-based access control.
 
 ---
@@ -560,12 +560,14 @@ START: I need objects to delegate work to other objects
 
 | Pattern | Location | Context / Scenario |
 |---|---|---|
-| **Composite** | [`composite-pattern/`](../composite-pattern/) | Searchable file system: `IFileSystemItem` ← `File` / `Folder` |
-| **Decorator** | [`decorator_design_pattern/`](../decorator_design_pattern/) | File data source: `FileDataSource` + `EncryptionDecorator` + `CompressionDecorator` |
-| **Chain of Responsibility** | [`chain-of-reponsibility/ComponentWithContextualHelp/`](../chain-of-reponsibility/ComponentWithContextualHelp/) | GUI contextual help: `Button` → `Dialog` → `Panel` → `Window` |
-| **Observer (event system)** | [`observer_pattern/EventManager/`](../observer_pattern/EventManager/) | Editor events: `Editor` publishes `open`/`save`; `LogOpenListener`, `EmailNotificationListener` subscribe |
-| **Observer + Proxy** | [`observer_pattern/StockMonitoring/`](../observer_pattern/StockMonitoring/) | Stock feed: `StockFeedProxy` gates access; `RealStockFeed` broadcasts to `StockObserver`, `Dashboard`, `PriceAlert` |
-| **Proxy** | [`proxy_design_pattern/YouTubeManager/`](../proxy_design_pattern/YouTubeManager/) | Caching proxy: `YouTubeCacheProxy` wraps `ThirdPartyYouTubeClass` to cache expensive remote video downloads |
+| **Composite** | [`sdp_lab_patterns/composite-design-pattern/`](../sdp_lab_patterns/composite-design-pattern/) | Searchable file system: `IFileSystemItem` ← `File` / `Folder` |
+| **Decorator** | [`sdp_lab_patterns/decorator-design-pattern/`](../sdp_lab_patterns/decorator-design-pattern/) | File data source: `FileDataSource` + `EncryptionDecorator` + `CompressionDecorator` |
+| **Chain of Responsibility** | [`sdp_lab_patterns/chain-of-responsibility-design-pattern/ComponentWithContextualHelp/`](../sdp_lab_patterns/chain-of-responsibility-design-pattern/ComponentWithContextualHelp/) | GUI contextual help: `Button` → `Dialog` → `Panel` → `Window` |
+| **Observer (event system)** | [`sdp_lab_patterns/observer-design-pattern/EventManager/`](../sdp_lab_patterns/observer-design-pattern/EventManager/) | Editor events: `Editor` publishes `open`/`save`; `LogOpenListener`, `EmailNotificationListener` subscribe |
+| **Observer + Proxy** | [`sdp_lab_patterns/observer-design-pattern/StockMonitoring/`](../sdp_lab_patterns/observer-design-pattern/StockMonitoring/) | Stock feed: `StockFeedProxy` gates access; `RealStockFeed` broadcasts to `StockObserver`, `Dashboard`, `PriceAlert` |
+| **Proxy** | [`sdp_lab_patterns/proxy-design-pattern/YouTubeManager/`](../sdp_lab_patterns/proxy-design-pattern/YouTubeManager/) | Caching proxy: `YouTubeCacheProxy` wraps `ThirdPartyYouTubeClass` to cache expensive remote video downloads |
+| **Strategy** | [`sdp_lab_patterns/strategy-design-pattern/Navigator/`](../sdp_lab_patterns/strategy-design-pattern/Navigator/) | Travel route planning: `Navigator` delegates to `RoadStrategy`, `WalkingStrategy`, `PublicTransportStrategy`, `CyclistStrategy` |
+| **Template Method** | [`sdp_lab_patterns/template-method-design-pattern/DataMiner/`](../sdp_lab_patterns/template-method-design-pattern/DataMiner/) | Document mining: `DataMiner.mine()` fixes pipeline; `DocDataMiner`, `CsvDataMiner`, `PdfDataMiner` override extract/parse |
 
 ---
 

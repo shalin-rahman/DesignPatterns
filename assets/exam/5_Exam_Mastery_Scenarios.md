@@ -283,6 +283,19 @@ def evaluate_student(essay_text):
 
 ---
 
+### Scenario C: Behavioural Patterns Selection (CoR vs Template Method vs Strategy)
+**Question:** Identify the best GoF behavioural pattern for each requirement:
+1. A document analytics service runs the same 6-step workflow (`open -> extract -> parse -> analyze -> report -> close`) for `.doc`, `.csv`, and `.pdf` files, varying only extraction and parsing.
+2. A travel app switches dynamically between Car, Walking, Metro, and Bike routing algorithms when traffic congestion occurs.
+3. A UI widget bubbles an `F1` help request up through `Button -> Dialog -> Panel -> Window` until the first component with help handles it.
+
+#### Diagnostic Answer:
+1. **Template Method** (`DataMiner`): Fixes the invariant 6-step skeleton in a `final` superclass method and delegates `extractData()` / `parseData()` to subclasses.
+2. **Strategy** (`Navigator`): Encapsulates each transport algorithm behind `RouteStrategy` so the `Navigator` context can hot-swap modes at runtime via composition.
+3. **Chain of Responsibility** (`ComponentWithContextualHelp`): Decouples the request sender from receivers; each container handles or forwards to its `container` successor.
+
+---
+
 ## 3. Two-Hour University Exam Time Management Strategy
 
 ```mermaid
