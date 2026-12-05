@@ -384,3 +384,10 @@ java Main
 | **Strategy** | Behavioural | [`strategy-design-pattern/Navigator/`](../../strategy-design-pattern/Navigator/README.md) | **Composition over Inheritance**: Swaps complete routing algorithms via interfaces instead of superclass extension. |
 | **Chain of Responsibility** | Behavioural | [`chain-of-responsibility-design-pattern/ComponentWithContextualHelp/`](../../chain-of-responsibility-design-pattern/ComponentWithContextualHelp/README.md) | **Sequential propagation**: Requests pass through a handler chain until handled; Template Method executes a fixed step pipeline. |
 | **Proxy** | Structural | [`proxy-design-pattern/YouTubeManager/`](../../../Structural/proxy-design-pattern/YouTubeManager/README.md) | **Surrogate / Access control**: Proxy controls access to or caches the real subject, implementing the identical service interface. |
+| **Template Method Overview** | Pattern Index | [`template-method-design-pattern/README.md`](../README.md) | Pattern-level anatomy, hooks, trade-offs, and index of all Template Method implementations. |
+| **Final Exam Guide** | Exam Prep | [`assets/exam/6_Final_Exam_Structural_and_Behavioural_Patterns.md`](../../../../assets/exam/6_Final_Exam_Structural_and_Behavioural_Patterns.md) | Exam-ready Structural & Behavioural summary, confusion pairs, and worked problems. |
+| **Comprehensive Tutorial** | Educational | [`docs/GoF_Design_Patterns_Restaurant_Tutorial.md`](../../../../docs/GoF_Design_Patterns_Restaurant_Tutorial.md) | Full 23-pattern tutorial with real-world analogies and code examples. |
+
+### When to Use, Trade-offs & Exam Traps
+- **Why `mine()` is `final`:** Prevents subclasses (`DocDataMiner`, `CsvDataMiner`, `PdfDataMiner`) from overriding the macro sequence and accidentally skipping `closeFile()` or reordering `extractData()` / `parseData()`.
+- **Trade-offs:** Eliminates boilerplate duplication (DRY) and enforces lifecycle safety, at the cost of static compile-time inheritance binding (cannot swap `extractData` at runtime without creating a new subclass) and potential **LSP** risk if a subclass breaks superclass invariants.

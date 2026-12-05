@@ -222,22 +222,4 @@ classDiagram
 
 ---
 
-## 6. Behavioural Design Patterns (CoR, Template Method & Strategy)
-
-### 6.1 Chain of Responsibility
-* **Problem Statement:** In a hierarchical GUI, pressing `F1` on any widget (Button, Dialog, Panel, Window) should show the most specific help available. Coupling leaf widgets to all parent containers or writing `instanceof` chains breaks reusability.
-* **Solution:** Define a common `Handler` interface (`ComponentWithContextualHelp.showHelp()`) and a base `Component` holding a `container` successor link. Each handler displays local help or forwards upward until `Window` acts as the guaranteed fallback.
-
-### 6.2 Template Method (`DataMiner` / `SocialNetwork`)
-* **Problem Statement:** Processing `.doc`, `.csv`, and `.pdf` files shares an identical macro pipeline (`open -> extract -> parse -> analyze -> report -> close`), while low-level byte extraction and parsing differ per format. Copy-pasting the pipeline violates DRY and risks leaked file handles.
-* **Solution:** Define `public final Analysis mine(String path)` in abstract `DataMiner` calling `abstract` primitive steps (`extractData`, `parseData`) implemented by `DocDataMiner`, `CsvDataMiner`, and `PdfDataMiner` (**Hollywood Principle**).
-
-### 6.3 Strategy (`Navigator` / `OrderPayment`)
-* **Problem Statement:** A `Navigator` app supports driving, walking, public transit, and cycling routes. Hardcoding all routing algorithms inside `Navigator` via `if/else` creates a God Class, violates OCP, and prevents runtime mode switching.
-* **Solution:** Extract each algorithm into a standalone class implementing `RouteStrategy` (`buildRoute(origin, destination)`). `Navigator` holds a `RouteStrategy` via composition and swaps strategies at runtime via `setRouteStrategy()`.
-
-| Feature | Chain of Responsibility | Template Method | Strategy |
-| :--- | :--- | :--- | :--- |
-| **Mechanism** | Linked handler relay | Inheritance (`extends`) | Composition (`has-a` interface) |
-| **Control Flow** | Sequential until first match | Fixed `final` skeleton in superclass | Direct delegation to active strategy |
-| **Runtime Swap** | Rewire chain links | Fixed at instantiation | `setStrategy()` at runtime |
+> **Behavioural & Structural Patterns (Final Exam):** Part 6 (*Behavioural Design Patterns: CoR, Template Method & Strategy*) has been moved to the dedicated Final Exam guide: [6_Final_Exam_Structural_and_Behavioural_Patterns.md](6_Final_Exam_Structural_and_Behavioural_Patterns.md).

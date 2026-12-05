@@ -378,3 +378,10 @@ java Main
 | **Chain of Responsibility** | Behavioural | [`chain-of-responsibility-design-pattern/ComponentWithContextualHelp/`](../../chain-of-responsibility-design-pattern/ComponentWithContextualHelp/README.md) | **Sequential propagation**: Requests pass through a handler chain until handled; Template Method executes a fixed step pipeline. |
 | **Observer** | Behavioural | [`observer-design-pattern/EventManager/`](../../observer-design-pattern/EventManager/README.md) | **1-to-many event notification**: Dispatches updates to registered listeners without orchestrating algorithmic workflow steps. |
 | **Proxy** | Structural | [`proxy-design-pattern/YouTubeManager/`](../../../Structural/proxy-design-pattern/YouTubeManager/README.md) | **Access control / Caching**: Surrogate wraps the real service to intercept calls rather than providing algorithm steps. |
+| **Template Method Overview** | Pattern Index | [`template-method-design-pattern/README.md`](../README.md) | Pattern-level anatomy, hooks, trade-offs, and index of all Template Method implementations. |
+| **Final Exam Guide** | Exam Prep | [`assets/exam/6_Final_Exam_Structural_and_Behavioural_Patterns.md`](../../../../assets/exam/6_Final_Exam_Structural_and_Behavioural_Patterns.md) | Exam-ready Structural & Behavioural summary, confusion pairs, and worked problems. |
+| **Comprehensive Tutorial** | Educational | [`docs/GoF_Design_Patterns_Restaurant_Tutorial.md`](../../../../docs/GoF_Design_Patterns_Restaurant_Tutorial.md) | Full 23-pattern tutorial with real-world analogies and code examples. |
+
+### When to Use, Trade-offs & Exam Traps
+- **Session Lifecycle Guarantee:** `Network.post()` guarantees `logOut()` executes after `sendData()` even if posting fails validation (e.g., Twitter's 280-character limit), preventing dangling authenticated sessions.
+- **Trade-offs:** Centralizes the publish workflow cleanly, but couples `Facebook` and `Twitter` to `Network` via inheritance; if authentication or transport strategies ever need independent runtime mixing, refactor those steps into **Strategy** objects.

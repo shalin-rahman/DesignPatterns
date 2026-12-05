@@ -2,24 +2,24 @@
 
 A clean, production-grade Java implementation of the **Strategy** behavioural design pattern based on Refactoring Guru's classic **Navigator** travel routing architecture.
 
-> **Source:** [Refactoring Guru — Strategy Pattern](https://refactoring.guru/design-patterns/strategy)  
+> **Source:** [Refactoring Guru — Strategy Pattern](https://refactoring.guru/design-patterns/strategy)
 > **Category:** Behavioural Design Pattern — Behavioural patterns deal with communication and dynamic assignment of responsibilities between objects. The **Strategy** pattern defines a family of interchangeable routing algorithms, encapsulates each one inside a dedicated class implementing a common interface, and makes their objects interchangeable within the `Navigator` context at runtime.
 
 ---
 
 ## 1. Component Definitions
 
-| Component | Pattern Role | File | Responsibility |
-| :--- | :--- | :--- | :--- |
-| **`RouteStrategy`** | **Strategy Interface** | [`RouteStrategy.java`](RouteStrategy.java) | Declares the common contract (`buildRoute(Point origin, Point destination)`) implemented by all transport routing algorithms. |
-| **`RoadStrategy`** | **Concrete Strategy** | [`RoadStrategy.java`](RoadStrategy.java) | Calculates vehicle driving routes via highways and arterial roads, accounting for speed limits, toll options, and vehicle-accessible roadways. |
-| **`WalkingStrategy`** | **Concrete Strategy** | [`WalkingStrategy.java`](WalkingStrategy.java) | Calculates pedestrian walking routes via sidewalks, pedestrian plazas, and park paths while avoiding motorways. |
-| **`PublicTransportStrategy`** | **Concrete Strategy** | [`PublicTransportStrategy.java`](PublicTransportStrategy.java) | Calculates transit routes utilizing subway/metro lines, city bus corridors, and scheduled transfer interchanges. |
-| **`CyclistStrategy`** | **Concrete Strategy** | [`CyclistStrategy.java`](CyclistStrategy.java) | Calculates bicycle routes prioritizing dedicated cycle tracks, residential streets, and flat elevation profiles. |
-| **`Point`** | **Domain Entity / Value Object** | [`Point.java`](Point.java) | Represents geolocation map coordinates (`name`, `latitude`, `longitude`) with spherical distance heuristics. |
-| **`Route`** | **Output DTO** | [`Route.java`](Route.java) | Encapsulates computed route details (`origin`, `destination`, `transportMode`, `distanceKm`, `estimatedMinutes`, `checkpoints`, `summary`). |
-| **`Navigator`** | **Context** | [`Navigator.java`](Navigator.java) | Maintains a reference to the active `RouteStrategy`, delegates route calculations, and allows dynamic runtime strategy swapping via `setRouteStrategy()`. |
-| **`Main`** | **Client Driver** | [`Main.java`](Main.java) | Demonstrates multi-modal routing (Car, Walking, Transit, Bike) and dynamic runtime strategy swapping during traffic congestion events. |
+| Component                             | Pattern Role                           | File                                                            | Responsibility                                                                                                                                                |
+| :------------------------------------ | :------------------------------------- | :-------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **`RouteStrategy`**           | **Strategy Interface**           | [`RouteStrategy.java`](RouteStrategy.java)                     | Declares the common contract (`buildRoute(Point origin, Point destination)`) implemented by all transport routing algorithms.                               |
+| **`RoadStrategy`**            | **Concrete Strategy**            | [`RoadStrategy.java`](RoadStrategy.java)                       | Calculates vehicle driving routes via highways and arterial roads, accounting for speed limits, toll options, and vehicle-accessible roadways.                |
+| **`WalkingStrategy`**         | **Concrete Strategy**            | [`WalkingStrategy.java`](WalkingStrategy.java)                 | Calculates pedestrian walking routes via sidewalks, pedestrian plazas, and park paths while avoiding motorways.                                               |
+| **`PublicTransportStrategy`** | **Concrete Strategy**            | [`PublicTransportStrategy.java`](PublicTransportStrategy.java) | Calculates transit routes utilizing subway/metro lines, city bus corridors, and scheduled transfer interchanges.                                              |
+| **`CyclistStrategy`**         | **Concrete Strategy**            | [`CyclistStrategy.java`](CyclistStrategy.java)                 | Calculates bicycle routes prioritizing dedicated cycle tracks, residential streets, and flat elevation profiles.                                              |
+| **`Point`**                   | **Domain Entity / Value Object** | [`Point.java`](Point.java)                                     | Represents geolocation map coordinates (`name`, `latitude`, `longitude`) with spherical distance heuristics.                                            |
+| **`Route`**                   | **Output DTO**                   | [`Route.java`](Route.java)                                     | Encapsulates computed route details (`origin`, `destination`, `transportMode`, `distanceKm`, `estimatedMinutes`, `checkpoints`, `summary`).     |
+| **`Navigator`**               | **Context**                      | [`Navigator.java`](Navigator.java)                             | Maintains a reference to the active `RouteStrategy`, delegates route calculations, and allows dynamic runtime strategy swapping via `setRouteStrategy()`. |
+| **`Main`**                    | **Client Driver**                | [`Main.java`](Main.java)                                       | Demonstrates multi-modal routing (Car, Walking, Transit, Bike) and dynamic runtime strategy swapping during traffic congestion events.                        |
 
 ---
 
@@ -27,16 +27,18 @@ A clean, production-grade Java implementation of the **Strategy** behavioural de
 
 ### Problem Statement (Short & Well-Explained)
 
-> **Core Dilemma:** A smart navigation application plans travel routes between two map coordinates across multiple transportation modes: driving (highways and tolls), walking (sidewalks and parks), public transit (subways and buses), and cycling (protected bike paths). Each mode requires a radically different pathfinding algorithm and heuristics.  
->  
-> **Key Symptoms & Failure Modes:**  
-> - **Monolithic God Class (`Navigator`):** Cramming driving graphs, pedestrian constraints, transit timetables, and bicycle elevation profiles into one class creates a bloated, unmaintainable codebase.  
-> - **Open/Closed Principle (OCP) Violation:** Introducing a new transport mode (e.g., Electric Scooters or Rideshare) requires modifying existing routing logic, risking bugs and regressions across already-tested modes.  
-> - **Inflexible Runtime Switching:** Users cannot seamlessly hot-swap transport modes (e.g., switching from car to metro during traffic gridlock) without evaluating cumbersome conditional branches.  
->  
+> **Core Dilemma:** A smart navigation application plans travel routes between two map coordinates across multiple transportation modes: driving (highways and tolls), walking (sidewalks and parks), public transit (subways and buses), and cycling (protected bike paths). Each mode requires a radically different pathfinding algorithm and heuristics.
+>
+> **Key Symptoms & Failure Modes:**
+>
+> - **Monolithic God Class (`Navigator`):** Cramming driving graphs, pedestrian constraints, transit timetables, and bicycle elevation profiles into one class creates a bloated, unmaintainable codebase.
+> - **Open/Closed Principle (OCP) Violation:** Introducing a new transport mode (e.g., Electric Scooters or Rideshare) requires modifying existing routing logic, risking bugs and regressions across already-tested modes.
+> - **Inflexible Runtime Switching:** Users cannot seamlessly hot-swap transport modes (e.g., switching from car to metro during traffic gridlock) without evaluating cumbersome conditional branches.
+>
 > **Root Cause:** Hardcoding multiple algorithmic variants inside the context class using conditional branching rather than encapsulating each algorithm into an interchangeable, standalone strategy object.
 
 ### Detailed Problem Context: Monolithic Routing Code in Navigation Apps
+
 A smart travel app initially launches with road navigation for cars. Later, users demand walking directions, followed by public transit routes, and eventually bicycle greenways. Without the Strategy pattern, all these heterogeneous algorithms get crammed directly into the `Navigator` class:
 
 ```java
@@ -57,6 +59,7 @@ class Navigator {
 ```
 
 #### Why Naive Solutions Fail
+
 - **Violates Open/Closed Principle (OCP)**: Every time a new transport mode (e.g., Electric Scooters, Sightseeing Tours, Rideshare) is added or modified, the `Navigator` class must be edited, risking regressions in core routing logic.
 - **Code Bloat & God Class Anti-Pattern**: The `Navigator` becomes enormous, tightly coupled to dozens of distinct transport data structures, maps, and APIs.
 - **Lack of Dynamic Flexibility**: Switching routing modes on-the-fly requires re-evaluating nested conditionals, making the UI clunky and difficult to maintain.
@@ -87,11 +90,13 @@ Navigator Strategy Architecture (Composition over Inheritance):
 ```
 
 ### Solution: Strategy Pattern
+
 - **Algorithm Encapsulation**: Each routing algorithm is isolated in its own strategy class (`RoadStrategy`, `WalkingStrategy`, `PublicTransportStrategy`, `CyclistStrategy`).
 - **Context Delegation**: The `Navigator` context references `RouteStrategy` generically; it does not know or care which transport mode is currently executing.
 - **Dynamic Hot-Swapping**: The user can switch from Car to Transit or Walking with a single call to `navigator.setRouteStrategy(...)`.
 
 ### Architectural Principles Applied
+
 - **Favor Composition over Inheritance**: Instead of subclassing `CarNavigator` or `BikeNavigator`, the `Navigator` composes an interchangeable `RouteStrategy`.
 - **Open/Closed Principle (OCP)**: New routing strategies (e.g., `CarpoolStrategy`, `ScenicStrategy`) can be added without changing `Navigator` or existing strategies.
 - **Single Responsibility Principle (SRP)**: `Navigator` manages app-level routing coordination; each strategy focuses solely on its mode-specific routing algorithms.
@@ -102,6 +107,7 @@ Navigator Strategy Architecture (Composition over Inheritance):
 ## 3. Implementation Details as per Pattern
 
 ### 1. Strategy Interface (`RouteStrategy`)
+
 ```java
 public interface RouteStrategy {
     Route buildRoute(Point origin, Point destination);
@@ -109,12 +115,14 @@ public interface RouteStrategy {
 ```
 
 ### 2. Concrete Strategies
+
 - **`RoadStrategy`**: Accounts for highway speeds (65 km/h vs 45 km/h non-toll), expressways (I-95), and vehicle road curvature (~1.25x direct distance).
 - **`WalkingStrategy`**: Optimizes for footpaths, pedestrian plazas, and park walkways (~1.10x direct distance at 4.8 km/h).
 - **`PublicTransportStrategy`**: Schedules train/metro stops and bus lines, factoring in fixed timetable buffers (+7 mins transfer time).
 - **`CyclistStrategy`**: Targets dedicated cycleways and protected greenways (~1.15x direct distance at 18.0 km/h).
 
 ### 3. Context Class (`Navigator`)
+
 ```java
 public class Navigator {
     private RouteStrategy routeStrategy;
@@ -134,6 +142,7 @@ public class Navigator {
 ```
 
 ### 4. Client Driver (`Main`)
+
 - Demonstrates 5 real-world scenarios:
   1. Car driving mode.
   2. Pedestrian walking mode.
@@ -263,6 +272,7 @@ sequenceDiagram
 ## 6. Step-by-Step Dry Run Walkthrough
 
 ### Scenario 1: Driving Route via `RoadStrategy`
+
 1. **Invocation**: `navigator.setRouteStrategy(new RoadStrategy(false))` $\rightarrow$ calls `planRoute(uptownOffice, downtownMuseum)`.
 2. **Strategy Execution**:
    - Computes highway routing $\rightarrow$ 6.91 km at 65 km/h.
@@ -272,6 +282,7 @@ sequenceDiagram
 ---
 
 ### Scenario 2: Pedestrian Walking via `WalkingStrategy`
+
 1. **Invocation**: `navigator.setRouteStrategy(new WalkingStrategy())` $\rightarrow$ calls `planRoute(uptownOffice, centralStation)`.
 2. **Strategy Execution**:
    - Direct footpath routing $\rightarrow$ 1.05 km at 4.8 km/h walking pace.
@@ -281,6 +292,7 @@ sequenceDiagram
 ---
 
 ### Scenario 3: Public Transit via `PublicTransportStrategy`
+
 1. **Invocation**: `navigator.setRouteStrategy(new PublicTransportStrategy())`.
 2. **Strategy Execution**:
    - Transit corridor routing $\rightarrow$ 7.18 km including metro line and transit interchange.
@@ -290,6 +302,7 @@ sequenceDiagram
 ---
 
 ### Scenario 4: Dynamic Runtime Strategy Swapping
+
 1. **Traffic Jam Trigger**: A severe gridlock event adds 45 minutes of delay to the driving route.
 2. **Strategy Hot-Swap**:
    - `navigator.setRouteStrategy(new PublicTransportStrategy())` is called dynamically without recreating the `Navigator` instance.
@@ -300,16 +313,19 @@ sequenceDiagram
 ## 7. Build & Execution
 
 ### Compile
+
 ```powershell
 javac *.java
 ```
 
 ### Run
+
 ```powershell
 java Main
 ```
 
 ### Verified Console Output
+
 ```text
 =================================================================
       Strategy Pattern Demonstration: Navigator Route Planning   
@@ -383,7 +399,7 @@ java Main
    -> Summary: Board Metro Red Line at 6th Ave, transfer at Central Station to Bus 4B. 1 transfer, reliable schedule.
 
 =================================================================
-      Navigator Strategy Demonstration Complete                  
+      Navigator Strategy Demonstration Complete                
 =================================================================
 ```
 
@@ -391,17 +407,24 @@ java Main
 
 ## 8. Cross-Pattern References & Deep Comparison
 
-| Feature | **Strategy** | **Template Method** | **State** |
-| :--- | :--- | :--- | :--- |
-| **Primary Intent** | Encapsulate interchangeable algorithms and swap them at runtime. | Define invariant skeleton in base class; let subclasses override primitive steps. | Alter object behavior when its internal state changes (finite state machine). |
-| **Coupling / Mechanism** | **Composition**: Context delegates to an interface. | **Inheritance**: Subclasses extend an abstract class. | **Composition**: Context delegates to state interface; states often trigger transitions. |
-| **Granularity** | Encapsulates the entire algorithm. | Breaks algorithm into fine-grained primitive steps. | Encapsulates state-dependent behaviors across multiple operations. |
+| Feature                        | **Strategy**                                               | **Template Method**                                                         | **State**                                                                                |
+| :----------------------------- | :--------------------------------------------------------------- | :-------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------- |
+| **Primary Intent**       | Encapsulate interchangeable algorithms and swap them at runtime. | Define invariant skeleton in base class; let subclasses override primitive steps. | Alter object behavior when its internal state changes (finite state machine).                  |
+| **Coupling / Mechanism** | **Composition**: Context delegates to an interface.        | **Inheritance**: Subclasses extend an abstract class.                       | **Composition**: Context delegates to state interface; states often trigger transitions. |
+| **Granularity**          | Encapsulates the entire algorithm.                               | Breaks algorithm into fine-grained primitive steps.                               | Encapsulates state-dependent behaviors across multiple operations.                             |
 
 ### Related Pattern Implementations in This Repository
 
-| Pattern | Category | Repo Project | Core Distinction from Navigator |
-| :--- | :--- | :--- | :--- |
-| **Template Method** | Behavioural | [`template-method-design-pattern/DataMiner/`](../../template-method-design-pattern/DataMiner/README.md) | **Inheritance over Composition**: Extends an abstract class to vary steps, whereas Strategy swaps whole algorithms via interfaces. |
+| Pattern                           | Category    | Repo Project                                                                                                                                                 | Core Distinction from Navigator                                                                                                                   |
+| :-------------------------------- | :---------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Template Method**         | Behavioural | [`template-method-design-pattern/DataMiner/`](../../template-method-design-pattern/DataMiner/README.md)                                                     | **Inheritance over Composition**: Extends an abstract class to vary steps, whereas Strategy swaps whole algorithms via interfaces.          |
 | **Chain of Responsibility** | Behavioural | [`chain-of-responsibility-design-pattern/ComponentWithContextualHelp/`](../../chain-of-responsibility-design-pattern/ComponentWithContextualHelp/README.md) | **Relay Delegation**: Requests travel through a chain of handlers until one resolves it; Strategy directly delegates to one chosen handler. |
-| **Observer** | Behavioural | [`observer-design-pattern/EventManager/`](../../observer-design-pattern/EventManager/README.md) | **1-to-many subscription**: Notifies multiple observers of state changes; Strategy implements a 1-to-1 algorithm delegation. |
-| **Proxy** | Structural | [`proxy-design-pattern/YouTubeManager/`](../../../Structural/proxy-design-pattern/YouTubeManager/README.md) | **Surrogate / Access control**: Proxy controls access to or caches the real subject, implementing the identical service interface. |
+| **Observer**                | Behavioural | [`observer-design-pattern/EventManager/`](../../observer-design-pattern/EventManager/README.md)                                                             | **1-to-many subscription**: Notifies multiple observers of state changes; Strategy implements a 1-to-1 algorithm delegation.                |
+| **Proxy**                   | Structural  | [`proxy-design-pattern/YouTubeManager/`](../../../Structural/proxy-design-pattern/YouTubeManager/README.md)                                                 | **Surrogate / Access control**: Proxy controls access to or caches the real subject, implementing the identical service interface.          |
+| **Strategy Overview**       | Pattern Index | [`strategy-design-pattern/README.md`](../README.md) | Pattern-level anatomy, trade-offs, Strategy vs State vs Template Method, and project index. |
+| **Final Exam Guide**        | Exam Prep   | [`assets/exam/6_Final_Exam_Structural_and_Behavioural_Patterns.md`](../../../../assets/exam/6_Final_Exam_Structural_and_Behavioural_Patterns.md) | Exam-ready Structural & Behavioural summary, confusion pairs, and worked problems. |
+| **Comprehensive Tutorial**  | Educational | [`docs/GoF_Design_Patterns_Restaurant_Tutorial.md`](../../../../docs/GoF_Design_Patterns_Restaurant_Tutorial.md) | Full 23-pattern tutorial with real-world analogies and code examples. |
+
+### When to Use, Trade-offs & Exam Traps
+- **Strategy vs State:** Both use composition (`has-a`), *but* `RoadStrategy`, `WalkingStrategy`, `PublicTransportStrategy`, and `CyclistStrategy` are **independent** and swapped explicitly by the client (`Navigator.setRouteStrategy()`), whereas State objects trigger transitions among themselves.
+- **Trade-offs:** Satisfies **OCP** and **SRP** and supports runtime hot-swapping, though clients must understand the differences between strategies to select the right one.

@@ -419,3 +419,10 @@ java Main
 | **Observer** | Behavioural | [`observer-design-pattern/EventManager/`](../../observer-design-pattern/EventManager/README.md) | **1-to-many subscription**: Notifies multiple observers of state changes; Strategy implements a 1-to-1 algorithm delegation. |
 | **Proxy** | Structural | [`proxy-design-pattern/YouTubeManager/`](../../../Structural/proxy-design-pattern/YouTubeManager/README.md) | **Surrogate / Access control**: Proxy controls access to or caches the real subject, implementing the identical service interface. |
 | **Master Comparison Guide** | Architectural | [`docs/5_Pattern_Comparison_Composite_Decorator_CoR_Observer_Proxy.md`](../../../../docs/5_Pattern_Comparison_Composite_Decorator_CoR_Observer_Proxy.md) | Comprehensive 5-pattern comparative study with trade-offs and decision matrices. |
+| **Strategy Overview** | Pattern Index | [`strategy-design-pattern/README.md`](../README.md) | Pattern-level anatomy, trade-offs, Strategy vs State vs Template Method, and project index. |
+| **Final Exam Guide** | Exam Prep | [`assets/exam/6_Final_Exam_Structural_and_Behavioural_Patterns.md`](../../../../assets/exam/6_Final_Exam_Structural_and_Behavioural_Patterns.md) | Exam-ready Structural & Behavioural summary, confusion pairs, and worked problems. |
+| **Comprehensive Tutorial** | Educational | [`docs/GoF_Design_Patterns_Restaurant_Tutorial.md`](../../../../docs/GoF_Design_Patterns_Restaurant_Tutorial.md) | Full 23-pattern tutorial with real-world analogies and code examples. |
+
+### When to Use, Trade-offs & Exam Traps
+- **Client Awareness Trade-off:** `Order` stays completely decoupled from PayPal/Credit Card specifics, but the **Client** (`Main`) must know which `PayStrategy` to instantiate and pass in.
+- **Combining with Adapter:** When integrating a third-party gateway with an incompatible API (e.g., `EuroPayService`), wrap it in an **Adapter** that implements `PayStrategy` so `Order` remains unchanged.
