@@ -22,9 +22,9 @@ A clean, production-grade Java implementation of the **Chain of Responsibility**
 
 ---
 
-## 2. Core Concepts & Short Understanding Notes
+## 2. Core Concepts
 
-### Problem Statement (Short & Well-Explained)
+### Problem Statement
 
 > **Core Dilemma:** In a hierarchical GUI, a user can request contextual help (via `F1` or hover) on any active element (Button, Dialog, Panel, or Window). Some widgets have specific local answers (tooltips), while others must bubble up to their parent containers or fallback to a global application guide.  
 >  
@@ -47,16 +47,11 @@ In modern graphical user interfaces, users expect **context-sensitive help** whe
 - **Tight Upward Coupling**: If child components explicitly store concrete references to their parent dialogs or windows (`button.dialog.panel.window`), reorganizing widgets or placing a button into a different panel breaks compilation and runtime logic.
 - **Sender-Receiver Coupling**: The sender of the help request (the focused widget) should not need to know which container will ultimately answer the question.
 
-```
-UI Containment Hierarchy (Bottom-Up Request Propagation):
-
-Window  (Global Help Guide — Guaranteed Fallback)
-  ▲
-Panel   (Optional Modal Help Pop-up)
-  ▲
-Dialog  (Optional Contextual Wiki URL)
-  ▲
-Button  (Optional Tooltip Text — First Handler / Sender)
+```mermaid
+flowchart BT
+    B["Button (Optional Tooltip Text — First Handler / Sender)"] --> D["Dialog (Optional Contextual Wiki URL)"]
+    D --> P["Panel (Optional Modal Help Pop-up)"]
+    P --> W["Window (Global Help Guide — Guaranteed Fallback)"]
 ```
 
 ### Solution: Chain of Responsibility Pattern
@@ -75,26 +70,42 @@ Button  (Optional Tooltip Text — First Handler / Sender)
 
 This project implements the GoF **Chain of Responsibility** pattern as adapted for GUI contextual help systems (Refactoring Guru). The architecture maps directly to the standard pattern roles:
 
-```
-[Client: Main]
-      │ triggers showHelp()
-      ▼
-[Handler Interface: ComponentWithContextualHelp]
-      ▲ implements
-[Base Handler: Component] ──successor (container)──▶ [Next Component]
-      ▲ extends
-  ┌───┴────────────────────────┐
-[Leaf: Button]        [Composite Handler: Container]
-                               ▲ extends
-                  ┌────────────┼────────────┐
-             [Dialog]       [Panel]      [Window (Root Fallback)]
+```mermaid
+classDiagram
+    class Main["Client: Main"]
+    class ComponentWithContextualHelp {
+        <<interface>>
+        +showHelp()
+    }
+    class Component {
+        <<abstract>>
+        #container: Component
+    }
+    class Button
+    class Container {
+        <<abstract>>
+    }
+    class Dialog
+    class Panel
+    class Window["Window (Root Fallback)"]
+
+    Main ..> ComponentWithContextualHelp : triggers showHelp()
+    ComponentWithContextualHelp <|.. Component : implements
+    Component --> Component : successor (container)
+    Component <|-- Button : extends
+    Component <|-- Container : extends
+    Container <|-- Dialog : extends
+    Container <|-- Panel : extends
+    Container <|-- Window : extends
 ```
 
 ### 1. Handler Interface (`ComponentWithContextualHelp`)
+Think of this as a single shared rulebook: *"Every UI element must know how to answer `showHelp()`."* Because every widget follows the same rule, the app doesn't need to know whether you clicked a button, a dialog, or a window.
 - **Role in Pattern**: Declares the single contract (`showHelp()`) for request processing across all handlers.
 - **Implementation**: Defines `void showHelp()`. By establishing this uniform interface, any UI element can initiate or propagate a help request without exposing its concrete internal state or hierarchy level to client code.
 
 ### 2. Base Abstract Handler (`Component`)
+This is the *"pass it up to my parent"* helper. Every widget gets a `container` link pointing to the box holding it. If the widget has its own tooltip, it shows it; if not, it hands the question up to its parent.
 - **Role in Pattern**: Holds the reference to the successor in the chain and supplies default forwarding behavior.
 - **Implementation**:
   - **Successor Pointer**: Stores `protected Component container` representing the enclosing parent container.
@@ -115,6 +126,7 @@ This project implements the GoF **Chain of Responsibility** pattern as adapted f
   - This default implementation allows leaf elements like `Button` to participate in the chain with zero boilerplate forwarding logic.
 
 ### 3. Intermediate Composite Handler (`Container`)
+Whenever you put a widget inside a container (`panel.add(button)`), the container automatically remembers *"I am this widget's parent."* You build the UI layout once, and the help chain wires itself automatically.
 - **Role in Pattern**: Bridges Composite UI tree construction with Chain of Responsibility upward delegation.
 - **Implementation**:
   - Extends `Component`, so every container is itself a handler capable of forwarding to an enclosing container.
@@ -122,6 +134,7 @@ This project implements the GoF **Chain of Responsibility** pattern as adapted f
   - **Automatic Chain Wiring**: When `add(Component child)` is called, it registers the child and automatically sets `child.setContainer(this)`. This eliminates manual, error-prone chain wiring; assembling the UI tree implicitly configures the bottom-up Chain of Responsibility.
 
 ### 4. Concrete Handlers (Selective Overrides & Early Stopping)
+Each UI piece checks only its own kind of help: `Button` checks for a quick tooltip, `Dialog` checks for a wiki link, `Panel` checks for a modal popup, and `Window` is the final safety net that always shows the general user guide so the request never dies unanswered.
 - **`Button` (Concrete Leaf Handler / Request Origin)**:
   - Non-container widget at the bottom of the tree.
   - Inherits `showHelp()` from `Component`. If constructed with a tooltip (`new Button("Click OK...")`), the chain terminates at this first link. If no tooltip is set (`new Button()`), the request bubbles up to its parent `Dialog`.
@@ -136,6 +149,7 @@ This project implements the GoF **Chain of Responsibility** pattern as adapted f
   - Overrides `showHelp()` unconditionally: Displays the application-wide `globalHelpGuide`. Because it never forwards, it acts as the guaranteed terminal boundary of the chain.
 
 ### 5. Client Driver (`Main`)
+This is the demo runner that snaps the UI boxes together (`Window` -> `Panel` -> `Dialog` -> `Button`) and presses `F1` on three different buttons to prove that help stops at the nearest widget that has an answer.
 - **Role in Pattern**: Builds the hierarchy and dispatches requests to the initial handler.
 - **Implementation**:
   - Builds the UI tree (`Window` -> `Panel` -> `Dialog` -> `Button`).

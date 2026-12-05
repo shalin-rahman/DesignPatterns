@@ -18,9 +18,9 @@ A clean, production-grade Java implementation of the **Template Method** behavio
 
 ---
 
-## 2. Core Concepts & Short Understanding Notes
+## 2. Core Concepts
 
-### Problem Statement (Short & Well-Explained)
+### Problem Statement
 
 > **Core Dilemma:** An application publishes updates across diverse social media networks (Facebook, Twitter/X). The high-level publishing protocol is invariant (`authenticate -> send payload -> terminate session`), but the concrete authentication handshakes, payload formatting, and session revocation mechanics differ per network.  
 >  
@@ -42,27 +42,13 @@ When an application publishes messages across diverse social platforms (Facebook
 - **Inconsistent Control Flow**: If subclasses or clients manage the order of execution manually, developers might forget to clean up sessions (`logOut()`), omit authentication validation, or transmit data without prior login.
 - **Rigid Superclasses**: Defining concrete monolithic methods in base classes makes it impossible to adapt to network-specific authentication mechanics without polluting base logic with leaky `switch` or `instanceof` statements.
 
-```
-Macro Invariant Workflow (Template Method in Superclass):
-
-             [post(message)]
-                    │
-            ┌───────▼───────┐
-            │ logIn(u, p)   │  ◄── Overridden by Facebook / Twitter
-            └───────┬───────┘
-                    │
-           [Is Authenticated?]
-              ├── No ───▶ [Abort posting & return false]
-              │
-             Yes
-              │
-            ┌─▼─────────────┐
-            │ sendData(msg) │  ◄── Overridden by Facebook / Twitter
-            └─┬─────────────┘
-              │
-            ┌─▼─────────────┐
-            │ logOut()      │  ◄── Overridden by Facebook / Twitter
-            └───────────────┘
+```mermaid
+flowchart TD
+    P["post(message)"] --> L["logIn(u, p) — Overridden by Facebook / Twitter"]
+    L --> Auth{"Is Authenticated?"}
+    Auth -- No --> Abort["Abort posting & return false"]
+    Auth -- Yes --> S["sendData(msg) — Overridden by Facebook / Twitter"]
+    S --> Out["logOut() — Overridden by Facebook / Twitter"]
 ```
 
 ### Solution: Template Method Pattern
@@ -80,33 +66,35 @@ Macro Invariant Workflow (Template Method in Superclass):
 
 ## 3. Implementation Details as per Pattern
 
-```
-           ┌──────────────────────────────────────┐
-           │          <<abstract>>                │
-           │             Network                  │
-           ├──────────────────────────────────────┤
-           │ #userName: String                    │
-           │ #password: String                    │
-           ├──────────────────────────────────────┤
-           │ +post(message: String): boolean [F]  │ ── Template Method
-           │ #logIn(u: String, p: String): bool*  │ ── Primitive Step 1
-           │ #sendData(data: byte[]): bool*       │ ── Primitive Step 2
-           │ #logOut(): void*                     │ ── Primitive Step 3
-           └──────────────────▲───────────────────┘
-                              │
-               ┌──────────────┴──────────────┐
-               │                             │
-    ┌──────────────────────┐      ┌──────────────────────┐
-    │       Facebook       │      │       Twitter        │
-    ├──────────────────────┤      ├──────────────────────┤
-    │ +Facebook(...)       │      │ +Twitter(...)        │
-    │ #logIn(...): bool    │      │ #logIn(...): bool    │
-    │ #sendData(...): bool │      │ #sendData(...): bool │
-    │ #logOut(): void      │      │ #logOut(): void      │
-    └──────────────────────┘      └──────────────────────┘
+```mermaid
+classDiagram
+    class Network {
+        <<abstract>>
+        #userName: String
+        #password: String
+        +post(message: String) boolean
+        #logIn(u: String, p: String)* boolean
+        #sendData(data: byte[])* boolean
+        #logOut()* void
+    }
+    class Facebook {
+        +Facebook(...)
+        #logIn(u: String, p: String) boolean
+        #sendData(data: byte[]) boolean
+        #logOut() void
+    }
+    class Twitter {
+        +Twitter(...)
+        #logIn(u: String, p: String) boolean
+        #sendData(data: byte[]) boolean
+        #logOut() void
+    }
+    Network <|-- Facebook
+    Network <|-- Twitter
 ```
 
 ### 1. Abstract Base Class (`Network`)
+`Network` controls the safe publishing flow (`logIn -> sendData -> logOut`) inside a `final post()` method. Subclasses don't decide *when* to log in or log out—`Network` calls them in the right order (**Hollywood Principle**).
 - **Template Method**:
   ```java
   public final boolean post(String message) {
@@ -123,6 +111,7 @@ Macro Invariant Workflow (Template Method in Superclass):
 - **Guaranteed Cleanup**: Ensures that `sendData` only runs if `logIn` yields `true`, and `logOut()` is invoked cleanly upon transmission.
 
 ### 2. Concrete Classes (`Facebook`, `Twitter`)
+`Facebook` and `Twitter` only supply their platform-specific login, message sending (e.g., Twitter's 280-char check), and logout details, without duplicating the overall posting workflow.
 - **`Facebook`**:
   - `logIn()` validates credential length, masks passwords, and connects to the Facebook Graph API gateway.
   - `sendData()` packages the payload according to Graph API timeline conventions.
@@ -133,6 +122,7 @@ Macro Invariant Workflow (Template Method in Superclass):
   - `logOut()` revokes API session tokens.
 
 ### 3. Client Driver (`Main`)
+Posts messages through a common `Network` reference to test normal Facebook/Twitter posts, bad passwords (early stop), and oversized tweets (rejected send, but still logs out cleanly).
 - Dispatches requests polymorphically via `Network` references:
   1. **Facebook Posting**: Valid credentials $\rightarrow$ complete workflow.
   2. **Twitter Posting**: Valid credentials $\rightarrow$ complete workflow.

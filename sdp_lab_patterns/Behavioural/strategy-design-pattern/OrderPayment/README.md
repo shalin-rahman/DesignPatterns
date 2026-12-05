@@ -20,9 +20,9 @@ A clean, production-grade Java implementation of the **Strategy** behavioural de
 
 ---
 
-## 2. Core Concepts & Short Understanding Notes
+## 2. Core Concepts
 
-### Problem Statement (Short & Well-Explained)
+### Problem Statement
 
 > **Core Dilemma:** An e-commerce checkout system supports diverse payment options (PayPal, Credit Card). Each payment provider has completely distinct credential collection mechanisms, API protocols, and verification rules, but the checkout context only cares whether the order amount was successfully debited.  
 >  
@@ -52,28 +52,20 @@ if (paymentMethod.equals("PAYPAL")) {
 - **Code Bloat & High Coupling**: The `Order` domain class becomes bloated with payment gateway libraries, authentication protocols, and low-level HTTP client details.
 - **Inability to Hot-Swap Algorithms**: If a transaction fails with one payment method, switching to a fallback provider requires complicated branching and state management.
 
-```
-Strategy Architecture (Composition over Inheritance):
+```mermaid
+classDiagram
+    class Main["Client: Main"]
+    class Order["Context: Order"]
+    class PayStrategy {
+        <<interface>>
+    }
+    class PayByPayPal
+    class PayByCreditCard
 
-               [Client: Main]
-                     │
-         configures  │  delegates
-                     ▼
-             ┌───────────────┐
-             │    Context    │
-             │   (Order)     │
-             └───────┬───────┘
-                     │ owns via composition
-                     ▼
-           ┌───────────────────┐
-           │ <<interface>>     │
-           │   PayStrategy     │
-           └─────────▲─────────┘
-                     │ implements
-        ┌────────────┴────────────┐
- ┌──────────────┐          ┌──────────────┐
- │ PayByPayPal  │          │PayByCreditCard│
- └──────────────┘          └──────────────┘
+    Main --> Order : configures & delegates
+    Order o--> PayStrategy : owns via composition
+    PayStrategy <|.. PayByPayPal : implements
+    PayStrategy <|.. PayByCreditCard : implements
 ```
 
 ### Solution: Strategy Pattern
@@ -92,6 +84,7 @@ Strategy Architecture (Composition over Inheritance):
 ## 3. Implementation Details as per Pattern
 
 ### 1. Strategy Interface (`PayStrategy`)
+A standard checkout contract saying every payment method only needs to do two things: collect the user's details (`collectPaymentDetails()`) and charge the money (`pay(amount)`).
 Declares the contract shared by all payment providers:
 ```java
 public interface PayStrategy {
@@ -101,6 +94,7 @@ public interface PayStrategy {
 ```
 
 ### 2. Concrete Strategies (`PayByPayPal`, `PayByCreditCard`)
+Each payment provider handles its own login/validation rules in isolation—PayPal checks email/password, while Credit Card checks card number/CVV—without polluting the `Order` class.
 - **`PayByPayPal`**:
   - Maintains static mock credentials database (`DATA_BASE`).
   - `collectPaymentDetails()` verifies email and password against registered records.
@@ -111,6 +105,7 @@ public interface PayStrategy {
   - `pay(int amount)` checks credit limit, deducts balance, and confirms authorization.
 
 ### 3. Context Class (`Order`)
+`Order` acts like a shopping cart at checkout. It tracks how much you owe (`totalCost`) and whether the order is paid (`isClosed`), and simply hands the chosen `PayStrategy` the bill to settle.
 - Holds state (`totalCost`, `isClosed`) and strategy pointer (`PayStrategy strategy`).
 - Executes checkout via delegation:
   ```java
@@ -126,6 +121,7 @@ public interface PayStrategy {
 - Exposes `setStrategy(PayStrategy)` allowing client code to switch payment methods dynamically.
 
 ### 4. Client Driver (`Main`)
+Simulates a shopper at checkout trying PayPal, trying Credit Card, hitting a card limit error, and smoothly switching to PayPal to finish the purchase without recreating the order.
 - Demonstrates 4 real-world scenarios:
   1. **Scenario 1**: Standard PayPal checkout.
   2. **Scenario 2**: Standard Credit Card checkout.

@@ -93,6 +93,8 @@ Every written guide in the repo, grouped by project.
 | Exam Prep | [Design Patterns Module](assets/exam/4_Design_Patterns.md) | study Creational patterns (Singleton, Factory Method, Abstract Factory) for MITE 435 |
 | Exam Prep | [Exam Mastery Scenarios](assets/exam/5_Exam_Mastery_Scenarios.md) | practice full exam lab scenarios and trace problems |
 | Exam Prep | [Final Exam: Structural & Behavioural Patterns](assets/exam/6_Final_Exam_Structural_and_Behavioural_Patterns.md) | exam-ready guide, comparison matrices, and worked problems for Structural & Behavioural patterns |
+| Exam Prep | [Interactive UML Diagram Viewer](assets/exam/diagram_viewer.html) | pan, zoom, and inspect Structural & Behavioural Mermaid class diagrams in a browser |
+| Exam Prep | [Final Exam Cheatsheet](assets/exam/7_Final_Exam_Cheatsheet.md) | 1-page quick reference table, trigger keywords, and confusion pairs for Structural & Behavioural patterns |
 | SCENT | [README](sdp_lab_tools/scent/README.md) | analyze a C# project |
 | SCENT | [Learning guide](sdp_lab_tools/scent/docs/LEARNING_GUIDE.md) | learn the whole pipeline step by step |
 | SCENT | [CLI workflow guide](sdp_lab_tools/scent/docs/CLI_WORKFLOW_GUIDE.md) | copy exact commands and see real output |

@@ -17,7 +17,7 @@ A clean, production-grade Java implementation of the **Observer** design pattern
 
 ---
 
-## 2. Core Concepts & Short Understanding Notes
+## 2. Core Concepts
 
 ### Problem
 An application component (e.g., `Editor`) performs important business tasks like opening or saving files. Other components (such as an audit logging service or an email notification service) need to execute actions whenever these tasks occur. Directly hardcoding logging and email calls inside `Editor` tightly couples it to those services, violates the Open/Closed Principle, and makes it impossible for 3rd-party consumers to listen to events dynamically.

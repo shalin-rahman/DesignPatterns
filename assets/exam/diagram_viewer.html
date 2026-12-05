@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MITE 435 — Interactive Design Pattern Diagram Viewer</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --canvas-bg: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+    aside {
+      width: 300px;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 16px;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    aside h1 {
+      font-size: 16px;
+      margin: 0;
+      color: var(--accent);
+    }
+    aside p {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.4;
+    }
+    .group-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-top: 8px;
+      font-weight: 700;
+    }
+    .diagram-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .diagram-btn:hover { background: rgba(56, 189, 248, 0.1); border-color: var(--accent); }
+    .diagram-btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .title-area h2 { margin: 0; font-size: 15px; }
+    .title-area span { font-size: 12px; color: var(--muted); }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ctrl-btn {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .ctrl-btn:hover { border-color: var(--accent); color: var(--accent); }
+    #zoom-level {
+      min-width: 52px;
+      text-align: center;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+    }
+    #viewport {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background: var(--canvas-bg);
+      cursor: grab;
+      user-select: none;
+    }
+    #viewport.dragging { cursor: grabbing; }
+    #stage {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: 0 0;
+      padding: 32px;
+    }
+    .hint {
+      position: absolute;
+      bottom: 12px;
+      right: 16px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #e2e8f0;
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+    .error-box {
+      padding: 24px;
+      color: #b91c1c;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <h1>MITE 435 Diagram Viewer</h1>
+    <p>Select any Structural or Behavioural UML diagram. Drag to pan, scroll or use <code>+</code>/<code>-</code> to zoom.</p>
+
+    <div class="group-label">Structural Patterns</div>
+    <button class="diagram-btn" data-id="adapter">Adapter (PaymentProcessor)</button>
+    <button class="diagram-btn" data-id="composite">Composite (IFileSystemItem)</button>
+    <button class="diagram-btn" data-id="decorator">Decorator (DataSource)</button>
+    <button class="diagram-btn" data-id="proxy">Proxy (YouTubeCacheProxy)</button>
+
+    <div class="group-label">Behavioural Patterns</div>
+    <button class="diagram-btn" data-id="cor">Chain of Responsibility (UI Help)</button>
+    <button class="diagram-btn" data-id="observer">Observer (EventManager)</button>
+    <button class="diagram-btn" data-id="strategy-nav">Strategy (Navigator)</button>
+    <button class="diagram-btn" data-id="strategy-pay">Strategy (OrderPayment)</button>
+    <button class="diagram-btn" data-id="template-miner">Template Method (DataMiner)</button>
+    <button class="diagram-btn" data-id="template-social">Template Method (SocialNetwork)</button>
+  </aside>
+
+  <main>
+    <header>
+      <div class="title-area">
+        <h2 id="diagram-title">Select a Diagram</h2>
+        <span id="diagram-subtitle">Structural &amp; Behavioural UML Reference</span>
+      </div>
+      <div class="controls">
+        <button class="ctrl-btn" id="btn-out" title="Zoom Out (-)">-</button>
+        <span id="zoom-level">100%</span>
+        <button class="ctrl-btn" id="btn-in" title="Zoom In (+)">+</button>
+        <button class="ctrl-btn" id="btn-fit" title="Fit to Screen (0)">Fit</button>
+        <button class="ctrl-btn" id="btn-reset" title="Reset 100%">100%</button>
+      </div>
+    </header>
+
+    <div id="viewport">
+      <div id="stage"></div>
+      <div class="hint">Scroll: Zoom &nbsp;|&nbsp; Drag: Pan &nbsp;|&nbsp; Keys: + / - / 0</div>
+    </div>
+  </main>
+
+  <script>
+    const DIAGRAMS = {
+      adapter: {
+        title: "Adapter Pattern — PaymentProcessor",
+        subtitle: "Structural · sdp_lab_patterns/Structural/adapter-design-pattern/",
+        code: `classDiagram
+    class PaymentProcessor {
+        <<interface>>
+        +pay(amount: double)
+    }
+    class Checkout {
+        -processor: PaymentProcessor
+        +processOrder(amount: double)
+    }
+    class LegacyBankAdapter {
+        -gateway: LegacyBankGateway
+        +pay(amount: double)
+    }
+    class EuroPayAdapter {
+        -service: EuroPayService
+        +pay(amount: double)
+    }
+    class QuickPayAdapter {
+        -sdk: QuickPaySDK
+        +pay(amount: double)
+    }
+    class LegacyBankGateway {
+        +makeTransaction(cents: int)
+    }
+    class EuroPayService {
+        +executeEuroPayment(eur: double)
+    }
+    class QuickPaySDK {
+        +process(payload: String)
+    }
+    Checkout --> PaymentProcessor
+    PaymentProcessor <|.. LegacyBankAdapter
+    PaymentProcessor <|.. EuroPayAdapter
+    PaymentProcessor <|.. QuickPayAdapter
+    LegacyBankAdapter --> LegacyBankGateway : wraps
+    EuroPayAdapter --> EuroPayService : wraps
+    QuickPayAdapter --> QuickPaySDK : wraps`
+      },
+      composite: {
+        title: "Composite Pattern — File System Tree",
+        subtitle: "Structural · sdp_lab_patterns/Structural/composite-design-pattern/",
+        code: `classDiagram
+    class IFileSystemItem {
+        <<interface>>
+        +getSize() long
+        +display(indent: String)
+    }
+    class File {
+        -name: String
+        -size: long
+        +getSize() long
+        +display(indent: String)
+    }
+    class Folder {
+        -name: String
+        -children: List~IFileSystemItem~
+        +add(item: IFileSystemItem)
+        +getSize() long
+        +display(indent: String)
+    }
+    IFileSystemItem <|.. File
+    IFileSystemItem <|.. Folder
+    Folder o--> "*" IFileSystemItem : children`
+      },
+      decorator: {
+        title: "Decorator Pattern — DataSource Stack",
+        subtitle: "Structural · sdp_lab_patterns/Structural/decorator-design-pattern/",
+        code: `classDiagram
+    class DataSource {
+        <<interface>>
+        +writeData(data: String)
+        +readData() String
+    }
+    class FileDataSource {
+        +writeData(data: String)
+        +readData() String
+    }
+    class DataSourceDecorator {
+        <<abstract>>
+        #wrappee: DataSource
+        +writeData(data: String)
+        +readData() String
+    }
+    class EncryptionDecorator {
+        +writeData(data: String)
+        +readData() String
+    }
+    class CompressionDecorator {
+        +writeData(data: String)
+        +readData() String
+    }
+    DataSource <|.. FileDataSource
+    DataSource <|.. DataSourceDecorator
+    DataSourceDecorator o--> DataSource : wrappee
+    DataSourceDecorator <|-- EncryptionDecorator
+    DataSourceDecorator <|-- CompressionDecorator`
+      },
+      proxy: {
+        title: "Proxy Pattern — YouTubeCacheProxy",
+        subtitle: "Structural · sdp_lab_patterns/Structural/proxy-design-pattern/YouTubeManager/",
+        code: `classDiagram
+    class ThirdPartyYouTubeLib {
+        <<interface>>
+        +popularVideos() HashMap
+        +getVideo(videoId: String) Video
+    }
+    class ThirdPartyYouTubeClass {
+        +popularVideos() HashMap
+        +getVideo(videoId: String) Video
+    }
+    class YouTubeCacheProxy {
+        -youtubeService: ThirdPartyYouTubeLib
+        -cachePopular: HashMap
+        -cacheAll: HashMap
+        +popularVideos() HashMap
+        +getVideo(videoId: String) Video
+    }
+    class YouTubeManager {
+        -api: ThirdPartyYouTubeLib
+        +renderVideoPage(id: String)
+        +renderPopularVideos()
+    }
+    ThirdPartyYouTubeLib <|.. ThirdPartyYouTubeClass
+    ThirdPartyYouTubeLib <|.. YouTubeCacheProxy
+    YouTubeCacheProxy --> ThirdPartyYouTubeLib : delegates
+    YouTubeManager --> ThirdPartyYouTubeLib : uses`
+      },
+      cor: {
+        title: "Chain of Responsibility — ComponentWithContextualHelp",
+        subtitle: "Behavioural · sdp_lab_patterns/Behavioural/chain-of-responsibility-design-pattern/",
+        code: `classDiagram
+    class ComponentWithContextualHelp {
+        <<interface>>
+        +showHelp()
+    }
+    class Component {
+        <<abstract>>
+        #container: Container
+        +tooltipText: String
+        +showHelp()
+    }
+    class Container {
+        <<abstract>>
+        #children: List~Component~
+        +add(child: Component)
+    }
+    class Button {
+        +showHelp()
+    }
+    class Panel {
+        +modalHelpText: String
+        +showHelp()
+    }
+    class Dialog {
+        +wikiPageURL: String
+        +showHelp()
+    }
+    class Window {
+        +showHelp()
+    }
+    ComponentWithContextualHelp <|.. Component
+    Component <|-- Button
+    Component <|-- Container
+    Container <|-- Panel
+    Container <|-- Dialog
+    Container <|-- Window
+    Component --> Container : container (successor)`
+      },
+      observer: {
+        title: "Observer Pattern — EventManager",
+        subtitle: "Behavioural · sdp_lab_patterns/Behavioural/observer-design-pattern/EventManager/",
+        code: `classDiagram
+    class Editor {
+        +events: EventManager
+        +openFile(path: String)
+        +saveFile()
+    }
+    class EventManager {
+        -listeners: Map~String, List~EventListener~~
+        +subscribe(eventType, listener)
+        +unsubscribe(eventType, listener)
+        +notify(eventType, file)
+    }
+    class EventListener {
+        <<interface>>
+        +update(eventType: String, file: File)
+    }
+    class EmailNotificationListener {
+        +update(eventType: String, file: File)
+    }
+    class LogOpenListener {
+        +update(eventType: String, file: File)
+    }
+    Editor --> EventManager
+    EventManager o--> "*" EventListener
+    EventListener <|.. EmailNotificationListener
+    EventListener <|.. LogOpenListener`
+      },
+      "strategy-nav": {
+        title: "Strategy Pattern — Navigator Routing",
+        subtitle: "Behavioural · sdp_lab_patterns/Behavioural/strategy-design-pattern/Navigator/",
+        code: `classDiagram
+    class Navigator {
+        -routeStrategy: RouteStrategy
+        +setRouteStrategy(strategy: RouteStrategy)
+        +buildRoute(a: Point, b: Point) Route
+    }
+    class RouteStrategy {
+        <<interface>>
+        +buildRoute(a: Point, b: Point) Route
+    }
+    class RoadStrategy {
+        +buildRoute(a: Point, b: Point) Route
+    }
+    class WalkingStrategy {
+        +buildRoute(a: Point, b: Point) Route
+    }
+    class PublicTransportStrategy {
+        +buildRoute(a: Point, b: Point) Route
+    }
+    class CyclistStrategy {
+        +buildRoute(a: Point, b: Point) Route
+    }
+    Navigator --> RouteStrategy : delegates
+    RouteStrategy <|.. RoadStrategy
+    RouteStrategy <|.. WalkingStrategy
+    RouteStrategy <|.. PublicTransportStrategy
+    RouteStrategy <|.. CyclistStrategy`
+      },
+      "strategy-pay": {
+        title: "Strategy Pattern — OrderPayment",
+        subtitle: "Behavioural · sdp_lab_patterns/Behavioural/strategy-design-pattern/OrderPayment/",
+        code: `classDiagram
+    class Order {
+        -totalCost: int
+        -isClosed: boolean
+        +processOrder(strategy: PayStrategy)
+    }
+    class PayStrategy {
+        <<interface>>
+        +pay(paymentAmount: int) boolean
+        +collectPaymentDetails()
+    }
+    class PayByPayPal {
+        +pay(paymentAmount: int) boolean
+        +collectPaymentDetails()
+    }
+    class PayByCreditCard {
+        +pay(paymentAmount: int) boolean
+        +collectPaymentDetails()
+    }
+    Order --> PayStrategy : uses
+    PayStrategy <|.. PayByPayPal
+    PayStrategy <|.. PayByCreditCard`
+      },
+      "template-miner": {
+        title: "Template Method — DataMiner Pipeline",
+        subtitle: "Behavioural · sdp_lab_patterns/Behavioural/template-method-design-pattern/DataMiner/",
+        code: `classDiagram
+    class DataMiner {
+        <<abstract>>
+        +mine(path: String)* Analysis
+        #openFile(path: String) File
+        #extractData(file: File)* RawData
+        #parseData(raw: RawData)* Data
+        #analyzeData(data: Data) Analysis
+        #sendReport(analysis: Analysis)
+        #closeFile(file: File)
+    }
+    class DocDataMiner {
+        #extractData(file: File) RawData
+        #parseData(raw: RawData) Data
+    }
+    class CsvDataMiner {
+        #extractData(file: File) RawData
+        #parseData(raw: RawData) Data
+    }
+    class PdfDataMiner {
+        #extractData(file: File) RawData
+        #parseData(raw: RawData) Data
+    }
+    DataMiner <|-- DocDataMiner
+    DataMiner <|-- CsvDataMiner
+    DataMiner <|-- PdfDataMiner`
+      },
+      "template-social": {
+        title: "Template Method — SocialNetwork Publishing",
+        subtitle: "Behavioural · sdp_lab_patterns/Behavioural/template-method-design-pattern/SocialNetwork/",
+        code: `classDiagram
+    class Network {
+        <<abstract>>
+        #username: String
+        #password: String
+        +post(message: String) boolean
+        #logIn(user: String, pass: String)* boolean
+        #sendData(data: byte[])* boolean
+        #logOut()*
+    }
+    class Facebook {
+        #logIn(user: String, pass: String) boolean
+        #sendData(data: byte[]) boolean
+        #logOut()
+    }
+    class Twitter {
+        #logIn(user: String, pass: String) boolean
+        #sendData(data: byte[]) boolean
+        #logOut()
+    }
+    Network <|-- Facebook
+    Network <|-- Twitter`
+      }
+    };
+
+    const viewport = document.getElementById("viewport");
+    const stage = document.getElementById("stage");
+    const zoomLabel = document.getElementById("zoom-level");
+    const titleEl = document.getElementById("diagram-title");
+    const subtitleEl = document.getElementById("diagram-subtitle");
+
+    let scale = 1;
+    let panX = 24;
+    let panY = 24;
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+
+    function applyTransform() {
+      stage.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+      zoomLabel.textContent = `${Math.round(scale * 100)}%`;
+    }
+
+    function zoomAt(factor, cx, cy) {
+      const next = Math.min(4, Math.max(0.25, scale * factor));
+      const ratio = next / scale;
+      panX = cx - (cx - panX) * ratio;
+      panY = cy - (cy - panY) * ratio;
+      scale = next;
+      applyTransform();
+    }
+
+    function fitToViewport() {
+      const svg = stage.querySelector("svg");
+      if (!svg) return;
+      const vw = viewport.clientWidth - 48;
+      const vh = viewport.clientHeight - 48;
+      const rect = svg.getBoundingClientRect();
+      const naturalW = rect.width / scale;
+      const naturalH = rect.height / scale;
+      if (!naturalW || !naturalH) return;
+      scale = Math.min(2, Math.max(0.3, Math.min(vw / naturalW, vh / naturalH)));
+      panX = Math.max(16, (viewport.clientWidth - naturalW * scale) / 2);
+      panY = Math.max(16, (viewport.clientHeight - naturalH * scale) / 2);
+      applyTransform();
+    }
+
+    async function loadDiagram(id) {
+      const item = DIAGRAMS[id] || DIAGRAMS.adapter;
+      document.querySelectorAll(".diagram-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.id === id);
+      });
+      titleEl.textContent = item.title;
+      subtitleEl.textContent = item.subtitle;
+      history.replaceState(null, "", `#${id}`);
+
+      if (typeof mermaid === "undefined") {
+        stage.innerHTML = `<div class="error-box">Mermaid.js could not load (offline). Open with internet access or view the Mermaid blocks in the Markdown files.</div>`;
+        return;
+      }
+
+      try {
+        const { svg } = await mermaid.render(`mmd-${id}-${Date.now()}`, item.code);
+        stage.innerHTML = svg;
+        scale = 1;
+        panX = 24;
+        panY = 24;
+        applyTransform();
+        requestAnimationFrame(fitToViewport);
+      } catch (err) {
+        stage.innerHTML = `<div class="error-box">Failed to render diagram: ${err.message}</div>`;
+      }
+    }
+
+    if (typeof mermaid !== "undefined") {
+      mermaid.initialize({ startOnLoad: false, theme: "default", securityLevel: "loose" });
+    }
+
+    document.querySelectorAll(".diagram-btn").forEach((btn) => {
+      btn.addEventListener("click", () => loadDiagram(btn.dataset.id));
+    });
+
+    document.getElementById("btn-in").addEventListener("click", () => {
+      zoomAt(1.2, viewport.clientWidth / 2, viewport.clientHeight / 2);
+    });
+    document.getElementById("btn-out").addEventListener("click", () => {
+      zoomAt(1 / 1.2, viewport.clientWidth / 2, viewport.clientHeight / 2);
+    });
+    document.getElementById("btn-fit").addEventListener("click", fitToViewport);
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      scale = 1; panX = 24; panY = 24; applyTransform();
+    });
+
+    viewport.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const rect = viewport.getBoundingClientRect();
+      zoomAt(e.deltaY < 0 ? 1.12 : 1 / 1.12, e.clientX - rect.left, e.clientY - rect.top);
+    }, { passive: false });
+
+    viewport.addEventListener("mousedown", (e) => {
+      isDragging = true;
+      startX = e.clientX - panX;
+      startY = e.clientY - panY;
+      viewport.classList.add("dragging");
+    });
+    window.addEventListener("mousemove", (e) => {
+      if (!isDragging) return;
+      panX = e.clientX - startX;
+      panY = e.clientY - startY;
+      applyTransform();
+    });
+    window.addEventListener("mouseup", () => {
+      isDragging = false;
+      viewport.classList.remove("dragging");
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "+" || e.key === "=") zoomAt(1.2, viewport.clientWidth / 2, viewport.clientHeight / 2);
+      if (e.key === "-") zoomAt(1 / 1.2, viewport.clientWidth / 2, viewport.clientHeight / 2);
+      if (e.key === "0") fitToViewport();
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const initial = params.get("diagram") || window.location.hash.replace("#", "") || "adapter";
+    loadDiagram(DIAGRAMS[initial] ? initial : "adapter");
+  </script>
+</body>
+</html>

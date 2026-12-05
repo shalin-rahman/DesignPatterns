@@ -37,6 +37,7 @@ Java implementations of the **Template Method** behavioural design pattern, demo
 ## Related Guides & Cross-Pattern Links
 
 - **[Final Exam Guide: Structural & Behavioural Patterns](../../../assets/exam/6_Final_Exam_Structural_and_Behavioural_Patterns.md)** — Exam-ready notes, comparison matrices, and worked problems.
+- **[Interactive Zoomable UML Viewer](../../../assets/exam/diagram_viewer.html)** — Pan & zoom `DataMiner` (`#template-miner`) and `SocialNetwork` (`#template-social`) diagrams in a browser.
 - **[Strategy Pattern (`strategy-design-pattern/`)](../strategy-design-pattern/README.md)** — Composition-based alternative for runtime algorithm swapping.
 - **[Chain of Responsibility (`ComponentWithContextualHelp/`)](../chain-of-responsibility-design-pattern/ComponentWithContextualHelp/README.md)** — Sequential handler relay across a UI hierarchy.
 - **[GoF Restaurant Tutorial](../../../docs/GoF_Design_Patterns_Restaurant_Tutorial.md)** — Full 23-pattern reference with analogies.

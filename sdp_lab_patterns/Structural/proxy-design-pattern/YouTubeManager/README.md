@@ -17,7 +17,7 @@ A clean Java implementation of the **Caching Proxy** design pattern based on the
 
 ---
 
-## 2. Core Concepts & Short Understanding Notes
+## 2. Core Concepts
 
 ### Problem
 A 3rd-party library (`ThirdPartyYouTubeClass`) interacts over a remote network. When the GUI or client requests popular video lists or details repeatedly, every invocation hits the remote server, adding latency (100–300ms per call) and consuming bandwidth.

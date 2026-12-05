@@ -38,6 +38,7 @@ Java implementations of the **Strategy** behavioural design pattern, demonstrati
 ## Related Guides & Cross-Pattern Links
 
 - **[Final Exam Guide: Structural & Behavioural Patterns](../../../assets/exam/6_Final_Exam_Structural_and_Behavioural_Patterns.md)** — Exam-ready notes, comparison matrices, and worked problems.
+- **[Interactive Zoomable UML Viewer](../../../assets/exam/diagram_viewer.html)** — Pan & zoom `Navigator` (`#strategy-nav`) and `OrderPayment` (`#strategy-pay`) diagrams in a browser.
 - **[Template Method (`template-method-design-pattern/`)](../template-method-design-pattern/README.md)** — Inheritance-based alternative for invariant multi-step pipelines.
 - **[Chain of Responsibility (`ComponentWithContextualHelp/`)](../chain-of-responsibility-design-pattern/ComponentWithContextualHelp/README.md)** — Sequential handler relay instead of 1-to-1 strategy delegation.
 - **[GoF Restaurant Tutorial](../../../docs/GoF_Design_Patterns_Restaurant_Tutorial.md)** — Full 23-pattern reference with analogies.

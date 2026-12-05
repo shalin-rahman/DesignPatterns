@@ -23,9 +23,9 @@ A clean, production-grade Java implementation of the **Strategy** behavioural de
 
 ---
 
-## 2. Core Concepts & Short Understanding Notes
+## 2. Core Concepts
 
-### Problem Statement (Short & Well-Explained)
+### Problem Statement
 
 > **Core Dilemma:** A smart navigation application plans travel routes between two map coordinates across multiple transportation modes: driving (highways and tolls), walking (sidewalks and parks), public transit (subways and buses), and cycling (protected bike paths). Each mode requires a radically different pathfinding algorithm and heuristics.
 >
@@ -64,29 +64,24 @@ class Navigator {
 - **Code Bloat & God Class Anti-Pattern**: The `Navigator` becomes enormous, tightly coupled to dozens of distinct transport data structures, maps, and APIs.
 - **Lack of Dynamic Flexibility**: Switching routing modes on-the-fly requires re-evaluating nested conditionals, making the UI clunky and difficult to maintain.
 
-```
-Navigator Strategy Architecture (Composition over Inheritance):
+```mermaid
+classDiagram
+    class Main["Client: Main"]
+    class Navigator["Context: Navigator"]
+    class RouteStrategy {
+        <<interface>>
+    }
+    class RoadStrategy
+    class WalkingStrategy
+    class PublicTransportStrategy
+    class CyclistStrategy
 
-               [Client: Main]
-                     │
-          configures │ delegates planRoute()
-                     ▼
-             ┌───────────────┐
-             │    Context    │
-             │  (Navigator)  │
-             └───────┬───────┘
-                     │ owns via composition
-                     ▼
-           ┌───────────────────┐
-           │   <<interface>>   │
-           │   RouteStrategy   │
-           └─────────▲─────────┘
-                     │ implements
-     ┌───────────────┼───────────────┬───────────────┐
-     │               │               │               │
-┌──────────┐   ┌───────────┐   ┌───────────┐   ┌───────────┐
-│RoadStrat.│   │WalkingStrat│  │TransitStrat│  │CyclistStrat│
-└──────────┘   └───────────┘   └───────────┘   └───────────┘
+    Main --> Navigator : configures & calls planRoute()
+    Navigator o--> RouteStrategy : owns via composition
+    RouteStrategy <|.. RoadStrategy : implements
+    RouteStrategy <|.. WalkingStrategy : implements
+    RouteStrategy <|.. PublicTransportStrategy : implements
+    RouteStrategy <|.. CyclistStrategy : implements
 ```
 
 ### Solution: Strategy Pattern
@@ -107,6 +102,7 @@ Navigator Strategy Architecture (Composition over Inheritance):
 ## 3. Implementation Details as per Pattern
 
 ### 1. Strategy Interface (`RouteStrategy`)
+Think of this as a universal plug socket for directions: *"Give me a start point and an end point, and hand back a `Route`."* It doesn't care whether you travel by car, foot, bus, or bike.
 
 ```java
 public interface RouteStrategy {
@@ -115,6 +111,7 @@ public interface RouteStrategy {
 ```
 
 ### 2. Concrete Strategies
+Each travel mode lives in its own separate class with its own math and rules. Adding a new mode (like Electric Scooter) means creating one new file instead of touching existing driving or walking code.
 
 - **`RoadStrategy`**: Accounts for highway speeds (65 km/h vs 45 km/h non-toll), expressways (I-95), and vehicle road curvature (~1.25x direct distance).
 - **`WalkingStrategy`**: Optimizes for footpaths, pedestrian plazas, and park walkways (~1.10x direct distance at 4.8 km/h).
@@ -122,6 +119,7 @@ public interface RouteStrategy {
 - **`CyclistStrategy`**: Targets dedicated cycleways and protected greenways (~1.15x direct distance at 18.0 km/h).
 
 ### 3. Context Class (`Navigator`)
+`Navigator` is the GPS screen the user interacts with. It doesn't know how to calculate any route itself—it just holds one `RouteStrategy` object and delegates the job to it, letting you swap modes mid-trip with `setRouteStrategy()`.
 
 ```java
 public class Navigator {
@@ -142,6 +140,7 @@ public class Navigator {
 ```
 
 ### 4. Client Driver (`Main`)
+Acts like the user tapping transport icons in a map app—testing car, walking, transit, and bike routes, and then switching from car to metro on the fly when traffic hits.
 
 - Demonstrates 5 real-world scenarios:
   1. Car driving mode.
@@ -399,7 +398,7 @@ java Main
    -> Summary: Board Metro Red Line at 6th Ave, transfer at Central Station to Bus 4B. 1 transfer, reliable schedule.
 
 =================================================================
-      Navigator Strategy Demonstration Complete                
+      Navigator Strategy Demonstration Complete              
 =================================================================
 ```
 
@@ -415,16 +414,17 @@ java Main
 
 ### Related Pattern Implementations in This Repository
 
-| Pattern                           | Category    | Repo Project                                                                                                                                                 | Core Distinction from Navigator                                                                                                                   |
-| :-------------------------------- | :---------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Template Method**         | Behavioural | [`template-method-design-pattern/DataMiner/`](../../template-method-design-pattern/DataMiner/README.md)                                                     | **Inheritance over Composition**: Extends an abstract class to vary steps, whereas Strategy swaps whole algorithms via interfaces.          |
-| **Chain of Responsibility** | Behavioural | [`chain-of-responsibility-design-pattern/ComponentWithContextualHelp/`](../../chain-of-responsibility-design-pattern/ComponentWithContextualHelp/README.md) | **Relay Delegation**: Requests travel through a chain of handlers until one resolves it; Strategy directly delegates to one chosen handler. |
-| **Observer**                | Behavioural | [`observer-design-pattern/EventManager/`](../../observer-design-pattern/EventManager/README.md)                                                             | **1-to-many subscription**: Notifies multiple observers of state changes; Strategy implements a 1-to-1 algorithm delegation.                |
-| **Proxy**                   | Structural  | [`proxy-design-pattern/YouTubeManager/`](../../../Structural/proxy-design-pattern/YouTubeManager/README.md)                                                 | **Surrogate / Access control**: Proxy controls access to or caches the real subject, implementing the identical service interface.          |
-| **Strategy Overview**       | Pattern Index | [`strategy-design-pattern/README.md`](../README.md) | Pattern-level anatomy, trade-offs, Strategy vs State vs Template Method, and project index. |
-| **Final Exam Guide**        | Exam Prep   | [`assets/exam/6_Final_Exam_Structural_and_Behavioural_Patterns.md`](../../../../assets/exam/6_Final_Exam_Structural_and_Behavioural_Patterns.md) | Exam-ready Structural & Behavioural summary, confusion pairs, and worked problems. |
-| **Comprehensive Tutorial**  | Educational | [`docs/GoF_Design_Patterns_Restaurant_Tutorial.md`](../../../../docs/GoF_Design_Patterns_Restaurant_Tutorial.md) | Full 23-pattern tutorial with real-world analogies and code examples. |
+| Pattern                           | Category      | Repo Project                                                                                                                                                 | Core Distinction from Navigator                                                                                                                   |
+| :-------------------------------- | :------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Template Method**         | Behavioural   | [`template-method-design-pattern/DataMiner/`](../../template-method-design-pattern/DataMiner/README.md)                                                     | **Inheritance over Composition**: Extends an abstract class to vary steps, whereas Strategy swaps whole algorithms via interfaces.          |
+| **Chain of Responsibility** | Behavioural   | [`chain-of-responsibility-design-pattern/ComponentWithContextualHelp/`](../../chain-of-responsibility-design-pattern/ComponentWithContextualHelp/README.md) | **Relay Delegation**: Requests travel through a chain of handlers until one resolves it; Strategy directly delegates to one chosen handler. |
+| **Observer**                | Behavioural   | [`observer-design-pattern/EventManager/`](../../observer-design-pattern/EventManager/README.md)                                                             | **1-to-many subscription**: Notifies multiple observers of state changes; Strategy implements a 1-to-1 algorithm delegation.                |
+| **Proxy**                   | Structural    | [`proxy-design-pattern/YouTubeManager/`](../../../Structural/proxy-design-pattern/YouTubeManager/README.md)                                                 | **Surrogate / Access control**: Proxy controls access to or caches the real subject, implementing the identical service interface.          |
+| **Strategy Overview**       | Pattern Index | [`strategy-design-pattern/README.md`](../README.md)                                                                                                         | Pattern-level anatomy, trade-offs, Strategy vs State vs Template Method, and project index.                                                       |
+| **Final Exam Guide**        | Exam Prep     | [`assets/exam/6_Final_Exam_Structural_and_Behavioural_Patterns.md`](../../../../assets/exam/6_Final_Exam_Structural_and_Behavioural_Patterns.md)            | Exam-ready Structural & Behavioural summary, confusion pairs, and worked problems.                                                                |
+| **Comprehensive Tutorial**  | Educational   | [`docs/GoF_Design_Patterns_Restaurant_Tutorial.md`](../../../../docs/GoF_Design_Patterns_Restaurant_Tutorial.md)                                            | Full 23-pattern tutorial with real-world analogies and code examples.                                                                             |
 
 ### When to Use, Trade-offs & Exam Traps
+
 - **Strategy vs State:** Both use composition (`has-a`), *but* `RoadStrategy`, `WalkingStrategy`, `PublicTransportStrategy`, and `CyclistStrategy` are **independent** and swapped explicitly by the client (`Navigator.setRouteStrategy()`), whereas State objects trigger transitions among themselves.
 - **Trade-offs:** Satisfies **OCP** and **SRP** and supports runtime hot-swapping, though clients must understand the differences between strategies to select the right one.

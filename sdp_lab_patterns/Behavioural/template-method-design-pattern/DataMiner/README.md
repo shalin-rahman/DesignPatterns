@@ -23,9 +23,9 @@ A clean, production-grade Java implementation of the **Template Method** behavio
 
 ---
 
-## 2. Core Concepts & Short Understanding Notes
+## 2. Core Concepts
 
-### Problem Statement (Short & Well-Explained)
+### Problem Statement
 
 > **Core Dilemma:** A corporate data mining application processes diverse document formats (Word `.doc`, Tabular `.csv`, Adobe `.pdf`). Across all formats, the high-level analysis pipeline is identical (`open -> extract -> parse -> analyze -> report -> close`), but the low-level byte unpacking and text parsing steps differ completely for each file type.  
 >  
@@ -50,34 +50,14 @@ A corporate analytics engine processes documents in diverse formats: Microsoft W
 - **Leaky File Descriptors**: If subclasses manage lifecycle steps independently, developers easily forget to close files during exceptions or extraction failures.
 - **Tight Coupling & Inconsistent Heuristics**: If each class implements its own analysis or report dispatching, business metrics diverge across document types.
 
-```
-DataMiner Invariant Workflow (Template Method):
-
-                   [mine(path)]
-                        │
-                ┌───────▼───────┐
-                │  openFile()   │ (Superclass Common)
-                └───────┬───────┘
-                        │
-                ┌───────▼───────┐
-                │ extractData() │ (Subclass Primitive: DOC / CSV / PDF)
-                └───────┬───────┘
-                        │
-                ┌───────▼───────┐
-                │  parseData()  │ (Subclass Primitive: DOC / CSV / PDF)
-                └───────┬───────┘
-                        │
-                ┌───────▼───────┐
-                │ analyzeData() │ (Superclass Common)
-                └───────┬───────┘
-                        │
-                ┌───────▼───────┐
-                │  sendReport() │ (Superclass Common)
-                └───────┬───────┘
-                        │
-                ┌───────▼───────┐
-                │  closeFile()  │ (Superclass Cleanup Hook)
-                └───────────────┘
+```mermaid
+flowchart TD
+    M["mine(path)"] --> O["openFile() — Superclass Common"]
+    O --> E["extractData() — Subclass Primitive (DOC / CSV / PDF)"]
+    E --> P["parseData() — Subclass Primitive (DOC / CSV / PDF)"]
+    P --> A["analyzeData() — Superclass Common"]
+    A --> R["sendReport() — Superclass Common"]
+    R --> C["closeFile() — Superclass Cleanup Hook"]
 ```
 
 ### Solution: Template Method Pattern
@@ -95,6 +75,7 @@ DataMiner Invariant Workflow (Template Method):
 ## 3. Implementation Details as per Pattern
 
 ### 1. Abstract Base Class (`DataMiner`)
+`DataMiner` is the master recipe book. Its `final mine()` method locks the 6-step order (`open -> extract -> parse -> analyze -> report -> close`) so no subclass can skip cleanup or scramble the steps—subclasses only fill in the two blank steps (`extractData` and `parseData`).
 ```java
 public final Analysis mine(String path) {
     File file = openFile(path);
@@ -113,11 +94,13 @@ public final Analysis mine(String path) {
 ```
 
 ### 2. Concrete Subclasses
+Each subclass only writes the code unique to its file format (how to read Word, CSV, or PDF bytes), while inheriting file opening, analysis, reporting, and closing for free.
 - **`DocDataMiner`**: Extracts Word paragraphs and XML table cells; parses them into document records.
 - **`CsvDataMiner`**: Reads comma-delimited lines; splits headers and extracts row tokens.
 - **`PdfDataMiner`**: Decodes font encodings and cross-reference streams; reconstructs page layout texts.
 
 ### 3. Client Driver (`Main`)
+Runs the exact same `mine()` pipeline on `.docx`, `.csv`, `.pdf`, and a broken empty path to show that every file type follows the same safe lifecycle.
 Demonstrates:
 1. Microsoft Word (.docx) document processing.
 2. Tabular CSV spreadsheet processing.
