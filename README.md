@@ -47,6 +47,7 @@ All Java design pattern implementations live under [`sdp_lab_patterns/`](sdp_lab
 
 Theory: [GoF design patterns tutorial](docs/GoF_Design_Patterns_Restaurant_Tutorial.md),
 [5-Pattern Deep Comparison](docs/5_Pattern_Comparison_Composite_Decorator_CoR_Observer_Proxy.md),
+[Confusion Pairs & Class Diagram Guide](assets/exam/8_Pattern_Confusion_and_Class_Diagram_Guide.md),
 and the [Design Patterns lecture](sdp_lab_tools/materials/lectutre_1_Design_Patterns.pdf).
 
 ### 2. Code smells and static analysis (C#)
@@ -94,7 +95,8 @@ Every written guide in the repo, grouped by project.
 | Exam Prep | [Exam Mastery Scenarios](assets/exam/5_Exam_Mastery_Scenarios.md) | practice full exam lab scenarios and trace problems |
 | Exam Prep | [Final Exam: Structural & Behavioural Patterns](assets/exam/6_Final_Exam_Structural_and_Behavioural_Patterns.md) | exam-ready guide, comparison matrices, and worked problems for Structural & Behavioural patterns |
 | Exam Prep | [Interactive UML Diagram Viewer](assets/exam/diagram_viewer.html) | pan, zoom, and inspect Structural & Behavioural Mermaid class diagrams in a browser |
-| Exam Prep | [Final Exam Cheatsheet](assets/exam/7_Final_Exam_Cheatsheet.md) | 1-page quick reference table, trigger keywords, and confusion pairs for Structural & Behavioural patterns |
+| Exam Prep | [Final Exam Cheatsheet](assets/exam/7_Final_Exam_Cheatsheet.md) | one-page reference: what each pattern does, the has-a arrow that names each diagram, question triggers, 10 confusion pairs |
+| Exam Prep | [Confusion Pairs & Class Diagram Guide](assets/exam/8_Pattern_Confusion_and_Class_Diagram_Guide.md) | tell look-alike patterns apart: diagram cards with components and memory hooks, all 8 diagrams side by side, inheritance and interface use, 14 "why not X" pairs, what breaks if you pick the wrong pattern |
 | SCENT | [README](sdp_lab_tools/scent/README.md) | analyze a C# project |
 | SCENT | [Learning guide](sdp_lab_tools/scent/docs/LEARNING_GUIDE.md) | learn the whole pipeline step by step |
 | SCENT | [CLI workflow guide](sdp_lab_tools/scent/docs/CLI_WORKFLOW_GUIDE.md) | copy exact commands and see real output |

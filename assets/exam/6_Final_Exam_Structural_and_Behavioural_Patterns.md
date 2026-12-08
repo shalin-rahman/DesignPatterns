@@ -7,7 +7,8 @@ Scope: **Structural** (`Adapter`, `Composite`, `Decorator`, `Proxy`) & **Behavio
 
 > **Note:** Part 6 (*Behavioural Design Patterns*) previously in [4_Design_Patterns.md](4_Design_Patterns.md) has been moved and expanded into this Final Exam guide.  
 > **Interactive Zoomable Diagrams:** Open [diagram_viewer.html](diagram_viewer.html) in a browser to pan, zoom (`+`/`-`/scroll), and fit all Structural & Behavioural UML diagrams.  
-> **Full Practice Companion:** See [7_Final_Exam_Cheatsheet.md](7_Final_Exam_Cheatsheet.md) for the compact 1-page quick-revision cheatsheet.
+> **Full Practice Companion:** See [7_Final_Exam_Cheatsheet.md](7_Final_Exam_Cheatsheet.md) for the compact 1-page quick-revision cheatsheet.  
+> **Confusion Pairs & Class Diagrams:** See [8_Pattern_Confusion_and_Class_Diagram_Guide.md](8_Pattern_Confusion_and_Class_Diagram_Guide.md) for 14 "why not X" pairs, diagram cards and side-by-side UML tables.
 
 ---
 
